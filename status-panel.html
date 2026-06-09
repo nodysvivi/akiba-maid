@@ -1,0 +1,2942 @@
+<!DOCTYPE html>
+<html lang="vi-VN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuộc chiến hầu gái Akihabara · Thiết bị đầu cuối tình báo</title>
+  <meta name="ext-resource-dependency" content="https://static.zeoseven.com/zsft/129/main/result.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=JetBrains+Mono:wght@400;700&display=swap">
+  <style>
+
+    :root {
+      --accent: #D9773E;
+      --bg: #080808;
+      --surface: #0A0A0A;
+      --text: #CCCCCC;
+      --dim: #666666;
+      --border: #D9773E44;
+      --accent-glow: #D9773E88;
+      --accent-faint: #D9773E22;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      /* Nền trong suốt, để màu nền tin nhắn quán rượu lộ ra, hòa trộn với thẻ thiết bị đầu cuối */
+      background: transparent;
+      color: var(--text);
+      font-family: 'ZSFT 129', 'DotGothic16', 'JetBrains Mono', 'Courier New', monospace;
+      font-size: 14px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 0; }
+
+    /* ASCII banner */
+    .ascii-banner {
+      color: var(--accent);
+      font-size: 10px;
+      line-height: 1.25;
+      text-align: center;
+      padding: 8px 4px;
+      white-space: pre;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      background: #0A0A0A;
+      text-shadow: 0 0 8px var(--border);
+    }
+
+    /* Pre tags */
+    pre {
+      font-family: 'ZSFT 129', 'JetBrains Mono', monospace;
+      overflow-x: auto;
+    }
+
+    /* Selection */
+    ::selection {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { text-shadow: 0 0 4px var(--border); }
+      50% { text-shadow: 0 0 12px var(--accent-glow); }
+    }
+
+    .glow-pulse { animation: glowPulse 3s ease-in-out infinite; }
+
+    /* Xung huy hiệu loại RankBadge SYSTEM */
+    @keyframes rankPulse {
+      0%, 100% { box-shadow: 0 0 4px currentColor; opacity: 1; }
+      50%      { box-shadow: 0 0 12px currentColor; opacity: 0.85; }
+    }
+
+    .rank-pulse { animation: rankPulse 1.6s ease-in-out infinite; }
+
+    /* Root container */
+    #root {
+      max-width: 720px;
+      margin: 0 auto;
+      animation: fadeIn 0.3s ease;
+    }
+
+    /* Footer */
+    .terminal-footer {
+      text-align: center;
+      padding: 8px;
+      color: #333;
+      font-size: 10px;
+      border-top: 1px solid var(--accent-faint);
+    }
+  </style>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script>
+    // Iframe quán rượu được tiêm vào trang thông qua $('body').load(url), DOMContentLoaded sẽ không được kích hoạt,
+    // Babel mặc định phụ thuộc vào DOMContentLoaded để tự động quét type="text/babel", do đó phải tự chạy thủ công một lần.
+    (function bootBabel() {
+      function run() {
+        if (typeof Babel === 'undefined' || typeof React === 'undefined' || typeof ReactDOM === 'undefined') {
+          return setTimeout(run, 30);
+        }
+        try { Babel.transformScriptTags(); }
+        catch (e) { console.error('[boot] Babel.transformScriptTags failed', e); }
+      }
+      run();
+    })();
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+  <script data-source="portrait-pool.json">window.PORTRAIT_POOL = {
+  "_Hướng dẫn": "Hồ chứa Tachie (Link trực tiếp Catbox thật). key=Tên nhân vật (khớp Bảng nhân vật)/Không gian tên (Tự sự:Thường ngày,Riêng tư | Biểu cảm:Tachie,Gói biểu cảm)/Từ khóa (Tự sự=Tên thư mục,Biểu cảm=Liệt kê tiếng Anh); value=Mảng url cùng chủ đề (Nhiều ảnh ngẫu nhiên). Tiền tố nsfw-→Riêng tư (Front-end chạy cổng kép ngưỡng Độ hảo cảm + van xác suất); Tự sự còn lại→Thường ngày. Thêm Tachie mới=push đường dẫn vào mảng tương ứng. Được tạo tự động bởi _gen-pool.mjs từ nguồn characterillustration Catbox.",
+  "Hebizaki Leona": {
+    "Tự sự": {
+      "Thường ngày": {
+        "cozy-home-stretch": [
+          "https://files.catbox.moe/uuzjbe.png",
+          "https://files.catbox.moe/3wjedq.png",
+          "https://files.catbox.moe/xd94hd.png"
+        ],
+        "formal-snakescale-dress": [
+          "https://files.catbox.moe/sn3oql.png"
+        ],
+        "home-game-time": [
+          "https://files.catbox.moe/lyr4bm.png",
+          "https://files.catbox.moe/pqgrcc.png",
+          "https://files.catbox.moe/b3fqdf.png",
+          "https://files.catbox.moe/r1hh27.png"
+        ],
+        "home-selfie": [
+          "https://files.catbox.moe/sewvgx.png",
+          "https://files.catbox.moe/4y0g7r.png"
+        ],
+        "love-you": [
+          "https://files.catbox.moe/2wlfzn.png",
+          "https://files.catbox.moe/1vex4i.png"
+        ],
+        "m-squat": [
+          "https://files.catbox.moe/y0edb4.png",
+          "https://files.catbox.moe/mausmd.png",
+          "https://files.catbox.moe/75h65w.png",
+          "https://files.catbox.moe/7inqw0.png"
+        ],
+        "pouting": [
+          "https://files.catbox.moe/ipf24k.png",
+          "https://files.catbox.moe/3ywo7g.png",
+          "https://files.catbox.moe/t5ijni.png",
+          "https://files.catbox.moe/4sbv0z.png"
+        ],
+        "pov-lie-with-sister": [
+          "https://files.catbox.moe/tn3fce.png",
+          "https://files.catbox.moe/ul8cx7.png"
+        ],
+        "pov-what-are-you-looking-at": [
+          "https://files.catbox.moe/9e6or7.png",
+          "https://files.catbox.moe/cffwfv.png",
+          "https://files.catbox.moe/ycdumb.png",
+          "https://files.catbox.moe/g3inuz.png",
+          "https://files.catbox.moe/sdc7f8.png",
+          "https://files.catbox.moe/24k949.png",
+          "https://files.catbox.moe/q6ubql.png",
+          "https://files.catbox.moe/zqeg35.png",
+          "https://files.catbox.moe/xecdza.png",
+          "https://files.catbox.moe/8z5w4j.png"
+        ],
+        "remember-umbrella-in-rain": [
+          "https://files.catbox.moe/pywoyh.png",
+          "https://files.catbox.moe/qpdn36.png",
+          "https://files.catbox.moe/esizfr.png"
+        ],
+        "shopkeeper-riding": [
+          "https://files.catbox.moe/fho6sz.png",
+          "https://files.catbox.moe/6q4gc2.png",
+          "https://files.catbox.moe/3pfj96.png"
+        ],
+        "sleep-with-dino-plush": [
+          "https://files.catbox.moe/7dp3c1.png"
+        ],
+        "valkyrie-on-horseback": [
+          "https://files.catbox.moe/khr8io.png",
+          "https://files.catbox.moe/gb8vrn.png"
+        ],
+        "venus-at-ball": [
+          "https://files.catbox.moe/7czjit.png"
+        ]
+      },
+      "Riêng tư": {
+        "nsfw-foot-closeup": [
+          "https://files.catbox.moe/iavych.png",
+          "https://files.catbox.moe/8ff5ow.png"
+        ],
+        "nsfw-nude": [
+          "https://files.catbox.moe/sx67ms.png",
+          "https://files.catbox.moe/ytr3vn.png",
+          "https://files.catbox.moe/vbtmku.png",
+          "https://files.catbox.moe/dpqmma.png"
+        ],
+        "nsfw-pov-handjob": [
+          "https://files.catbox.moe/7erz07.png",
+          "https://files.catbox.moe/zib149.png",
+          "https://files.catbox.moe/oflrar.png",
+          "https://files.catbox.moe/pp1eq7.png"
+        ],
+        "nsfw-wardrobe-malfunction": [
+          "https://files.catbox.moe/at36rr.png",
+          "https://files.catbox.moe/17ipl4.png",
+          "https://files.catbox.moe/mehv64.png",
+          "https://files.catbox.moe/5q8dou.png",
+          "https://files.catbox.moe/tdz4pm.png"
+        ]
+      }
+    },
+    "Biểu cảm": {
+      "Tachie": {
+        "angry": [
+          "https://files.catbox.moe/yeu04f.png",
+          "https://files.catbox.moe/tb43oa.png"
+        ],
+        "happy": [
+          "https://files.catbox.moe/gg9z3r.png",
+          "https://files.catbox.moe/nxwhob.png",
+          "https://files.catbox.moe/wil9rk.png",
+          "https://files.catbox.moe/t7ybvb.png",
+          "https://files.catbox.moe/u8q26t.png"
+        ],
+        "neutral": [
+          "https://files.catbox.moe/82acmh.png",
+          "https://files.catbox.moe/ezal0e.png",
+          "https://files.catbox.moe/8a2e1i.png",
+          "https://files.catbox.moe/v3xt6i.png",
+          "https://files.catbox.moe/1rpzc9.png",
+          "https://files.catbox.moe/rtfjeq.png",
+          "https://files.catbox.moe/edsora.png",
+          "https://files.catbox.moe/9rwp5l.png"
+        ],
+        "serious": [
+          "https://files.catbox.moe/s6sqtg.png",
+          "https://files.catbox.moe/t0hon2.png",
+          "https://files.catbox.moe/13v722.png",
+          "https://files.catbox.moe/2lv4ts.png",
+          "https://files.catbox.moe/b7305o.png",
+          "https://files.catbox.moe/49hc9x.png",
+          "https://files.catbox.moe/kq6pf8.png"
+        ],
+        "shy": [
+          "https://files.catbox.moe/52xklf.png",
+          "https://files.catbox.moe/4632eo.png",
+          "https://files.catbox.moe/arxo3w.png"
+        ]
+      },
+      "Gói biểu cảm": {
+        "angry": [
+          "https://files.catbox.moe/53y6ug.png"
+        ],
+        "confused": [
+          "https://files.catbox.moe/bi2kxh.png"
+        ],
+        "crying": [
+          "https://files.catbox.moe/mu3a7d.png"
+        ],
+        "happy": [
+          "https://files.catbox.moe/3bhw5b.png"
+        ],
+        "shock": [
+          "https://files.catbox.moe/f59v3b.png"
+        ]
+      }
+    }
+  },
+  "Veronica Marian": {
+    "Tự sự": {
+      "Thường ngày": {
+        "clean-neck-await-death": [
+          "https://files.catbox.moe/l8jd6u.png"
+        ],
+        "climbing-snow-mountain": [
+          "https://files.catbox.moe/23n3qz.png",
+          "https://files.catbox.moe/arkm3m.png"
+        ],
+        "garden-sprout": [
+          "https://files.catbox.moe/zt4r41.png",
+          "https://files.catbox.moe/awxeet.png"
+        ],
+        "in-flower-field": [
+          "https://files.catbox.moe/61hx3r.png",
+          "https://files.catbox.moe/n18ivn.png",
+          "https://files.catbox.moe/rm8221.png"
+        ],
+        "kicking": [
+          "https://files.catbox.moe/188e8m.png",
+          "https://files.catbox.moe/7gst4c.png"
+        ],
+        "library-bar-counter": [
+          "https://files.catbox.moe/7lgl23.png",
+          "https://files.catbox.moe/uhvpzv.png",
+          "https://files.catbox.moe/7q84jl.png"
+        ],
+        "lord-of-city": [
+          "https://files.catbox.moe/92nss1.png"
+        ],
+        "missing-me": [
+          "https://files.catbox.moe/uu8y0x.png",
+          "https://files.catbox.moe/bx9zym.png",
+          "https://files.catbox.moe/uuu5z5.png"
+        ],
+        "most-beautiful-mermaid": [
+          "https://files.catbox.moe/hij2lj.png",
+          "https://files.catbox.moe/wq0tdv.png",
+          "https://files.catbox.moe/ljq13n.png",
+          "https://files.catbox.moe/uu5eh3.png",
+          "https://files.catbox.moe/ih54lj.png"
+        ],
+        "tired-selfie": [
+          "https://files.catbox.moe/ar2v8v.png",
+          "https://files.catbox.moe/spynu2.png"
+        ],
+        "weather-too-hot": [
+          "https://files.catbox.moe/yzq6dw.png",
+          "https://files.catbox.moe/b3axmw.png",
+          "https://files.catbox.moe/ti6xfv.png",
+          "https://files.catbox.moe/qz6dqt.png",
+          "https://files.catbox.moe/mucq85.png",
+          "https://files.catbox.moe/ffmaaj.png"
+        ],
+        "withered-orchid": [
+          "https://files.catbox.moe/v2rgsn.png",
+          "https://files.catbox.moe/81f3nx.png",
+          "https://files.catbox.moe/f950xx.png",
+          "https://files.catbox.moe/o1bcad.png"
+        ],
+        "youre-so-arrogant": [
+          "https://files.catbox.moe/1ahamz.png",
+          "https://files.catbox.moe/q1uasp.png",
+          "https://files.catbox.moe/ax53u1.png"
+        ]
+      },
+      "Riêng tư": {
+        "nsfw-dont-look": [
+          "https://files.catbox.moe/gbtr0k.png",
+          "https://files.catbox.moe/nkjp66.png"
+        ],
+        "nsfw-what-are-you-looking-at": [
+          "https://files.catbox.moe/7gyyrz.png",
+          "https://files.catbox.moe/k57bja.png"
+        ]
+      }
+    },
+    "Biểu cảm": {
+      "Tachie": {
+        "angry": [
+          "https://files.catbox.moe/aj9k92.png",
+          "https://files.catbox.moe/l1euqj.png",
+          "https://files.catbox.moe/bj3yb2.png",
+          "https://files.catbox.moe/dcfo1w.png",
+          "https://files.catbox.moe/gs2fjy.png"
+        ],
+        "happy": [
+          "https://files.catbox.moe/07mdf7.png",
+          "https://files.catbox.moe/je44wh.png",
+          "https://files.catbox.moe/7vbw4d.png",
+          "https://files.catbox.moe/dizvj4.png",
+          "https://files.catbox.moe/tj3za6.png",
+          "https://files.catbox.moe/lt5oz9.png",
+          "https://files.catbox.moe/5xdig8.png",
+          "https://files.catbox.moe/sw74dy.png"
+        ],
+        "neutral": [
+          "https://files.catbox.moe/uufvcp.png",
+          "https://files.catbox.moe/x6aisx.png",
+          "https://files.catbox.moe/0ktjkl.png",
+          "https://files.catbox.moe/5glmu9.png",
+          "https://files.catbox.moe/d3qb2n.png",
+          "https://files.catbox.moe/3tmxce.png",
+          "https://files.catbox.moe/qzn1bu.png",
+          "https://files.catbox.moe/ynyso7.png"
+        ],
+        "sad": [
+          "https://files.catbox.moe/z7v2yd.png",
+          "https://files.catbox.moe/z44sub.png",
+          "https://files.catbox.moe/amhvsz.png",
+          "https://files.catbox.moe/1ouv4h.png"
+        ],
+        "serious": [
+          "https://files.catbox.moe/zz532j.png",
+          "https://files.catbox.moe/3f79kz.png",
+          "https://files.catbox.moe/b6tidz.png",
+          "https://files.catbox.moe/p8tcre.png",
+          "https://files.catbox.moe/a5ec3h.png"
+        ],
+        "shy": [
+          "https://files.catbox.moe/4fxonp.png",
+          "https://files.catbox.moe/5bx6qe.png",
+          "https://files.catbox.moe/t1v1pc.png",
+          "https://files.catbox.moe/13dl3e.png",
+          "https://files.catbox.moe/zsmevl.png"
+        ]
+      },
+      "Gói biểu cảm": {
+        "angry": [
+          "https://files.catbox.moe/2sasgb.png"
+        ],
+        "confused": [
+          "https://files.catbox.moe/f2tgwr.png"
+        ],
+        "crying": [
+          "https://files.catbox.moe/3lxl63.png"
+        ],
+        "happy": [
+          "https://files.catbox.moe/obceyu.png"
+        ],
+        "shock": [
+          "https://files.catbox.moe/kvxhvd.png"
+        ]
+      }
+    }
+  },
+  "Ino Alice": {
+    "Tự sự": {
+      "Thường ngày": {
+        "angry-with-killing-intent": [
+          "https://files.catbox.moe/uay6r2.png",
+          "https://files.catbox.moe/eg6lba.png"
+        ],
+        "arm-wrestling-with-chanjuan": [
+          "https://files.catbox.moe/trgwkb.png"
+        ],
+        "goddess-descent": [
+          "https://files.catbox.moe/mw84x8.png"
+        ],
+        "gothic-outfit": [
+          "https://files.catbox.moe/t2wecn.png",
+          "https://files.catbox.moe/nj0vtt.png"
+        ],
+        "magazine-cover": [
+          "https://files.catbox.moe/8ws7bp.png"
+        ],
+        "qipao-and-fan": [
+          "https://files.catbox.moe/38u0qg.png",
+          "https://files.catbox.moe/napamv.png"
+        ],
+        "tearoom-contemplation": [
+          "https://files.catbox.moe/kxr980.png",
+          "https://files.catbox.moe/82wrrr.png"
+        ],
+        "walking-together": [
+          "https://files.catbox.moe/5coi2n.png",
+          "https://files.catbox.moe/04nbdk.png"
+        ]
+      }
+    },
+    "Biểu cảm": {
+      "Tachie": {
+        "angry": [
+          "https://files.catbox.moe/bqade3.png",
+          "https://files.catbox.moe/xccned.png",
+          "https://files.catbox.moe/3o2a32.png",
+          "https://files.catbox.moe/3w0vce.png",
+          "https://files.catbox.moe/cfxokg.png"
+        ],
+        "happy": [
+          "https://files.catbox.moe/jns2qe.png",
+          "https://files.catbox.moe/rd4kjm.png",
+          "https://files.catbox.moe/x8u8cr.png",
+          "https://files.catbox.moe/bpi8vi.png",
+          "https://files.catbox.moe/3iqfmq.png",
+          "https://files.catbox.moe/7797t1.png",
+          "https://files.catbox.moe/klsmha.png"
+        ],
+        "neutral": [
+          "https://files.catbox.moe/m3cywm.png",
+          "https://files.catbox.moe/85bf8n.png",
+          "https://files.catbox.moe/81j2bx.png",
+          "https://files.catbox.moe/qgwzup.png",
+          "https://files.catbox.moe/jf0bap.png",
+          "https://files.catbox.moe/ozqyp7.png",
+          "https://files.catbox.moe/o7ppsl.png",
+          "https://files.catbox.moe/3t6ehm.png",
+          "https://files.catbox.moe/tjg3c5.png"
+        ],
+        "sad": [
+          "https://files.catbox.moe/ffzjpf.png",
+          "https://files.catbox.moe/b94b0h.png",
+          "https://files.catbox.moe/m5i9hw.png"
+        ],
+        "serious": [
+          "https://files.catbox.moe/ubmndz.png",
+          "https://files.catbox.moe/9cxw23.png",
+          "https://files.catbox.moe/90uir6.png"
+        ],
+        "shy": [
+          "https://files.catbox.moe/vtguwt.png",
+          "https://files.catbox.moe/usf9nb.png",
+          "https://files.catbox.moe/16urda.png",
+          "https://files.catbox.moe/4wl087.png"
+        ]
+      },
+      "Gói biểu cảm": {
+        "angry": [
+          "https://files.catbox.moe/40ojcg.png"
+        ],
+        "confused": [
+          "https://files.catbox.moe/0uwpld.png"
+        ],
+        "crying": [
+          "https://files.catbox.moe/s7muff.png"
+        ],
+        "happy": [
+          "https://files.catbox.moe/0hlx3k.png"
+        ],
+        "shock": [
+          "https://files.catbox.moe/xww3wg.png"
+        ]
+      }
+    }
+  },
+  "Hoshimiya Mio": {
+    "Tự sự": {
+      "Thường ngày": {
+        "beach-stroll": [
+          "https://files.catbox.moe/qasl0o.png",
+          "https://files.catbox.moe/g0el61.png",
+          "https://files.catbox.moe/m91h73.png"
+        ],
+        "beach-vacation": [
+          "https://files.catbox.moe/n3v56z.png",
+          "https://files.catbox.moe/1e00gd.png",
+          "https://files.catbox.moe/vbvwql.png",
+          "https://files.catbox.moe/3elw9f.png"
+        ],
+        "jack-o-pose-challenge": [
+          "https://files.catbox.moe/94fuws.png",
+          "https://files.catbox.moe/vgf5d9.png",
+          "https://files.catbox.moe/4057st.png",
+          "https://files.catbox.moe/hmfxcw.png",
+          "https://files.catbox.moe/bkhp8w.png"
+        ],
+        "pov-sister-not-bad-girl": [
+          "https://files.catbox.moe/ewxa7f.png",
+          "https://files.catbox.moe/b8as0h.png",
+          "https://files.catbox.moe/ldz8tt.png",
+          "https://files.catbox.moe/exei2w.png",
+          "https://files.catbox.moe/wtpls6.png",
+          "https://files.catbox.moe/6r5l2h.png"
+        ],
+        "pov-what-are-you-looking-at": [
+          "https://files.catbox.moe/0d7rwx.png",
+          "https://files.catbox.moe/t95qct.png",
+          "https://files.catbox.moe/bbmg8t.png",
+          "https://files.catbox.moe/i010rf.png",
+          "https://files.catbox.moe/y1f3tf.png"
+        ],
+        "queen-under-glass-dome": [
+          "https://files.catbox.moe/vouwu5.png",
+          "https://files.catbox.moe/gyjlv1.png"
+        ],
+        "sunny-beach-missing-you": [
+          "https://files.catbox.moe/mdu93q.png",
+          "https://files.catbox.moe/55cqmk.png"
+        ]
+      },
+      "Riêng tư": {
+        "nsfw-ambiguous-atmosphere": [
+          "https://files.catbox.moe/eel8hl.png",
+          "https://files.catbox.moe/p6j6m3.png",
+          "https://files.catbox.moe/23or2u.png",
+          "https://files.catbox.moe/0ss0i1.png"
+        ],
+        "nsfw-chest-reveal": [
+          "https://files.catbox.moe/1u4c57.png",
+          "https://files.catbox.moe/0d7rwx.png",
+          "https://files.catbox.moe/utdhj4.png",
+          "https://files.catbox.moe/0c8ydi.png",
+          "https://files.catbox.moe/n45rxx.png"
+        ],
+        "nsfw-nude": [
+          "https://files.catbox.moe/pnkzbz.png",
+          "https://files.catbox.moe/86rxq5.png",
+          "https://files.catbox.moe/pxu84x.png",
+          "https://files.catbox.moe/1bxkwf.png"
+        ],
+        "nsfw-wardrobe-malfunction": [
+          "https://files.catbox.moe/ou1kgq.png"
+        ]
+      }
+    },
+    "Biểu cảm": {
+      "Tachie": {
+        "angry": [
+          "https://files.catbox.moe/sskj2g.png",
+          "https://files.catbox.moe/8nlu6o.png"
+        ],
+        "happy": [
+          "https://files.catbox.moe/jv2l0g.png",
+          "https://files.catbox.moe/m3skaz.png"
+        ],
+        "neutral": [
+          "https://files.catbox.moe/zvspyi.png",
+          "https://files.catbox.moe/arj6m5.png",
+          "https://files.catbox.moe/yi47xw.png",
+          "https://files.catbox.moe/6pv5tj.png"
+        ],
+        "sad": [
+          "https://files.catbox.moe/aq3tl2.png",
+          "https://files.catbox.moe/b1wr6h.png"
+        ],
+        "serious": [
+          "https://files.catbox.moe/izmu6q.png",
+          "https://files.catbox.moe/q088uu.png"
+        ],
+        "shy": [
+          "https://files.catbox.moe/cxijgp.png",
+          "https://files.catbox.moe/4du9bm.png",
+          "https://files.catbox.moe/57d7pn.png"
+        ]
+      },
+      "Gói biểu cảm": {
+        "angry": [
+          "https://files.catbox.moe/rkwmsl.png"
+        ],
+        "confused": [
+          "https://files.catbox.moe/8ootl4.png"
+        ],
+        "crying": [
+          "https://files.catbox.moe/5t7sl3.png"
+        ],
+        "happy": [
+          "https://files.catbox.moe/2rpkyl.png"
+        ],
+        "shock": [
+          "https://files.catbox.moe/buom5z.png"
+        ]
+      }
+    }
+  },
+  "Amemiya Shino": {
+    "Tự sự": {
+      "Thường ngày": {
+        "come-play-with-me": [
+          "https://files.catbox.moe/p3p9nu.png",
+          "https://files.catbox.moe/tm9h1w.png",
+          "https://files.catbox.moe/vqfjs0.png"
+        ],
+        "movie-night-with-mio": [
+          "https://files.catbox.moe/183jxe.png",
+          "https://files.catbox.moe/oq486c.png",
+          "https://files.catbox.moe/d8woy6.png"
+        ],
+        "neon-street-stroll": [
+          "https://files.catbox.moe/jm1ija.png",
+          "https://files.catbox.moe/6f1z8d.png"
+        ],
+        "scouting-ahead": [
+          "https://files.catbox.moe/ozpjlp.png"
+        ]
+      }
+    },
+    "Biểu cảm": {
+      "Tachie": {
+        "angry": [
+          "https://files.catbox.moe/80rw71.png",
+          "https://files.catbox.moe/0kw24n.png"
+        ],
+        "happy": [
+          "https://files.catbox.moe/3g54qy.png"
+        ],
+        "neutral": [
+          "https://files.catbox.moe/bku3s1.png",
+          "https://files.catbox.moe/9ldqun.png"
+        ],
+        "sad": [
+          "https://files.catbox.moe/3us16w.png",
+          "https://files.catbox.moe/5jf5v9.png"
+        ],
+        "serious": [
+          "https://files.catbox.moe/hzyhzy.png",
+          "https://files.catbox.moe/28pi4e.png"
+        ],
+        "shy": [
+          "https://files.catbox.moe/sithmp.png",
+          "https://files.catbox.moe/ji2207.png"
+        ]
+      },
+      "Gói biểu cảm": {
+        "angry": [
+          "https://files.catbox.moe/8rb7nr.png"
+        ],
+        "confused": [
+          "https://files.catbox.moe/l7b5w7.png"
+        ],
+        "crying": [
+          "https://files.catbox.moe/6l7htu.png"
+        ],
+        "happy": [
+          "https://files.catbox.moe/l7b5w7.png"
+        ],
+        "shock": [
+          "https://files.catbox.moe/p3p9nu.png"
+        ]
+      }
+    }
+  },
+  "Anna": {
+    "Tự sự": {
+      "Thường ngày": {
+        "pov-what-are-you-looking-at": [
+          "https://files.catbox.moe/fdetkf.png",
+          "https://files.catbox.moe/afklt2.png",
+          "https://files.catbox.moe/8775t1.png",
+          "https://files.catbox.moe/shqz3e.png",
+          "https://files.catbox.moe/j4jcfb.png",
+          "https://files.catbox.moe/t4c8la.png"
+        ]
+      },
+      "Riêng tư": {
+        "nsfw-chest-reveal": [
+          "https://files.catbox.moe/ilzin6.png"
+        ],
+        "nsfw-full-nelson": [
+          "https://files.catbox.moe/pf7kg8.png",
+          "https://files.catbox.moe/t0ilbx.png",
+          "https://files.catbox.moe/cw8gfh.png",
+          "https://files.catbox.moe/2he0qv.png",
+          "https://files.catbox.moe/2s8476.png",
+          "https://files.catbox.moe/aikndp.png"
+        ]
+      }
+    },
+    "Biểu cảm": {
+      "Tachie": {
+        "angry": [
+          "https://files.catbox.moe/o22mqx.png",
+          "https://files.catbox.moe/1hqkwx.png",
+          "https://files.catbox.moe/d4r12l.png",
+          "https://files.catbox.moe/kxi88v.png"
+        ],
+        "happy": [
+          "https://files.catbox.moe/ep0qhg.png",
+          "https://files.catbox.moe/aq9i4u.png",
+          "https://files.catbox.moe/b7srsl.png",
+          "https://files.catbox.moe/9dwcyz.png"
+        ],
+        "neutral": [
+          "https://files.catbox.moe/zv8ja3.png",
+          "https://files.catbox.moe/ygm8r3.png",          "https://files.catbox.moe/rrf8x9.png",
+          "https://files.catbox.moe/xdcvw5.png",
+          "https://files.catbox.moe/zv6bra.png",
+          "https://files.catbox.moe/j4jcfb.png",
+          "https://files.catbox.moe/2d2o99.png",
+          "https://files.catbox.moe/kclw6m.png",
+          "https://files.catbox.moe/dbnnej.png",
+          "https://files.catbox.moe/sviyvr.png",
+          "https://files.catbox.moe/6w9b9u.png",
+          "https://files.catbox.moe/h6oc6h.png",
+          "https://files.catbox.moe/9cruqa.png",
+          "https://files.catbox.moe/dwdcsl.png"
+        ],
+        "sad": [
+          "https://files.catbox.moe/e7wegi.png",
+          "https://files.catbox.moe/yp1htz.png",
+          "https://files.catbox.moe/j4ixgc.png",
+          "https://files.catbox.moe/yfzcnz.png",
+          "https://files.catbox.moe/48ohas.png"
+        ],
+        "serious": [
+          "https://files.catbox.moe/4i7vkj.png",
+          "https://files.catbox.moe/181dwa.png",
+          "https://files.catbox.moe/g6wpsq.png",
+          "https://files.catbox.moe/n438py.png",
+          "https://files.catbox.moe/fsxxtj.png",
+          "https://files.catbox.moe/2kmrnq.png",
+          "https://files.catbox.moe/ygm8r3.png",
+          "https://files.catbox.moe/xdcvw5.png",
+          "https://files.catbox.moe/zv6bra.png"
+        ],
+        "shy": [
+          "https://files.catbox.moe/2qs9y4.png",
+          "https://files.catbox.moe/w2ytoq.png",
+          "https://files.catbox.moe/w1luh5.png"
+        ]
+      },
+      "Gói biểu cảm": {
+        "angry": [
+          "https://files.catbox.moe/nnayfn.png"
+        ],
+        "confused": [
+          "https://files.catbox.moe/pruq2s.png"
+        ],
+        "crying": [
+          "https://files.catbox.moe/xwezhz.png"
+        ],
+        "happy": [
+          "https://files.catbox.moe/mh71r3.png"
+        ],
+        "shock": [
+          "https://files.catbox.moe/u1aeku.png"
+        ]
+      }
+    }
+  },
+  "Thiền Quyên": {
+    "Tự sự": {
+      "Thường ngày": {
+        "action-time": [
+          "https://files.catbox.moe/yck4ak.png",
+          "https://files.catbox.moe/i04g2c.png",
+          "https://files.catbox.moe/kvot6o.png",
+          "https://files.catbox.moe/x684pd.png"
+        ],
+        "beach-swimsuit": [
+          "https://files.catbox.moe/6xn1d2.png",
+          "https://files.catbox.moe/lao721.png",
+          "https://files.catbox.moe/1lahqi.png"
+        ],
+        "kicking": [
+          "https://files.catbox.moe/lgv1r3.png",
+          "https://files.catbox.moe/7rtaan.png"
+        ],
+        "photo-with-alice-princess-knight": [
+          "https://files.catbox.moe/eg64zh.png",
+          "https://files.catbox.moe/ok08ac.png",
+          "https://files.catbox.moe/t3vqth.png"
+        ],
+        "pov-what-are-you-looking-at": [
+          "https://files.catbox.moe/9yqh37.png",
+          "https://files.catbox.moe/3xjlq9.png",
+          "https://files.catbox.moe/8dojbp.png",
+          "https://files.catbox.moe/wg2t1c.png",
+          "https://files.catbox.moe/vo20qj.png",
+          "https://files.catbox.moe/3a7ktj.png"
+        ],
+        "stretching": [
+          "https://files.catbox.moe/04i14o.png",
+          "https://files.catbox.moe/dm16jx.png",
+          "https://files.catbox.moe/19pily.png"
+        ],
+        "three-bouncy-jumps-impatient": [
+          "https://files.catbox.moe/qh7ufj.png",
+          "https://files.catbox.moe/v3ry1a.png",
+          "https://files.catbox.moe/x2bupy.png",
+          "https://files.catbox.moe/mcdqww.png"
+        ]
+      },
+      "Riêng tư": {
+        "nsfw-chest-reveal": [
+          "https://files.catbox.moe/asayut.png",
+          "https://files.catbox.moe/58uk5n.png"
+        ],
+        "nsfw-wardrobe-malfunction": [
+          "https://files.catbox.moe/fwapqg.png",
+          "https://files.catbox.moe/m8lfuz.png",
+          "https://files.catbox.moe/xo4804.png",
+          "https://files.catbox.moe/88sj8p.png"
+        ]
+      }
+    },
+    "Biểu cảm": {
+      "Tachie": {
+        "angry": [
+          "https://files.catbox.moe/jvmte6.png",
+          "https://files.catbox.moe/4qoqeo.png",
+          "https://files.catbox.moe/7kvg7e.png",
+          "https://files.catbox.moe/j11iiq.png",
+          "https://files.catbox.moe/yb921b.png"
+        ],
+        "happy": [
+          "https://files.catbox.moe/9d311l.png",
+          "https://files.catbox.moe/mcvc3u.png",
+          "https://files.catbox.moe/y18aub.png",
+          "https://files.catbox.moe/tlrv95.png",
+          "https://files.catbox.moe/livnc1.png"
+        ],
+        "neutral": [
+          "https://files.catbox.moe/kv3act.png",
+          "https://files.catbox.moe/3sbw1q.png",
+          "https://files.catbox.moe/frmq8w.png",
+          "https://files.catbox.moe/a50p5y.png",
+          "https://files.catbox.moe/45s9k9.png",
+          "https://files.catbox.moe/hij51m.png"
+        ],
+        "sad": [
+          "https://files.catbox.moe/ont3b0.png",
+          "https://files.catbox.moe/yx01mb.png",
+          "https://files.catbox.moe/gq8fav.png",
+          "https://files.catbox.moe/l2pjx7.png"
+        ],
+        "serious": [
+          "https://files.catbox.moe/msevyx.png",
+          "https://files.catbox.moe/m68mfs.png",
+          "https://files.catbox.moe/8prhx4.png",
+          "https://files.catbox.moe/spbwo0.png"
+        ],
+        "shy": [
+          "https://files.catbox.moe/bj5k1q.png",
+          "https://files.catbox.moe/e8vqd1.png",
+          "https://files.catbox.moe/qqvyhh.png",
+          "https://files.catbox.moe/ofz8hf.png",
+          "https://files.catbox.moe/zy8nts.png",
+          "https://files.catbox.moe/fxgzhk.png"
+        ]
+      },
+      "Gói biểu cảm": {
+        "angry": [
+          "https://files.catbox.moe/lcc78x.png"
+        ],
+        "confused": [
+          "https://files.catbox.moe/xiejaj.png"
+        ],
+        "crying": [
+          "https://files.catbox.moe/wgaauz.png"
+        ],
+        "happy": [
+          "https://files.catbox.moe/n0l8bv.png"
+        ],
+        "shock": [
+          "https://files.catbox.moe/2p410q.png"
+        ]
+      }
+    }
+  },
+  "Quý Phong": {
+    "Tự sự": {
+      "Thường ngày": {
+        "beach-vacation-drink": [
+          "https://files.catbox.moe/ayy3u7.png"
+        ],
+        "beach-vacation-sunrise": [
+          "https://files.catbox.moe/nvxjpw.png"
+        ],
+        "black-white-boundary": [
+          "https://files.catbox.moe/7mf3yi.png"
+        ],
+        "come-closer": [
+          "https://files.catbox.moe/n9xur5.png"
+        ],
+        "eye-of-the-storm": [
+          "https://files.catbox.moe/upb7zk.png",
+          "https://files.catbox.moe/l608kw.png"
+        ],
+        "greenhouse-raining-outside": [
+          "https://files.catbox.moe/nd2b5d.png",
+          "https://files.catbox.moe/yj9815.png"
+        ],
+        "greenhouse-rain-shelter": [
+          "https://files.catbox.moe/yj9815.png"
+        ],
+        "pov-what-are-you-looking-at": [
+          "https://files.catbox.moe/pagdr0.png",
+          "https://files.catbox.moe/skq5a6.png"
+        ],
+        "scolding-you": [
+          "https://files.catbox.moe/aefswm.png"
+        ],
+        "storm-chaser": [
+          "https://files.catbox.moe/n738m7.png",
+          "https://files.catbox.moe/s12q5r.png"
+        ],
+        "venus-in-conference-room": [
+          "https://files.catbox.moe/61djus.png",
+          "https://files.catbox.moe/bw4gcq.png"
+        ],
+        "watering-succulents-balcony": [
+          "https://files.catbox.moe/40cx3z.png",
+          "https://files.catbox.moe/usg5h0.png"
+        ],
+        "working": [
+          "https://files.catbox.moe/pgkrbp.png",
+          "https://files.catbox.moe/x81wrw.png",
+          "https://files.catbox.moe/c7wci2.png"
+        ]
+      }
+    },
+    "Biểu cảm": {
+      "Tachie": {
+        "angry": [
+          "https://files.catbox.moe/228dpg.png",
+          "https://files.catbox.moe/mrc7iy.png"
+        ],
+        "happy": [
+          "https://files.catbox.moe/k4o77g.png",
+          "https://files.catbox.moe/3su7bi.png",
+          "https://files.catbox.moe/ynz5i4.png",
+          "https://files.catbox.moe/cbsehi.png"
+        ],
+        "neutral": [
+          "https://files.catbox.moe/o7ez7r.png",
+          "https://files.catbox.moe/3hvkc1.png",
+          "https://files.catbox.moe/9qivt5.png",
+          "https://files.catbox.moe/p1jd2w.png"
+        ],
+        "sad": [
+          "https://files.catbox.moe/fqutjd.png",
+          "https://files.catbox.moe/u196zx.png"
+        ],
+        "serious": [
+          "https://files.catbox.moe/9qivt5.png",
+          "https://files.catbox.moe/uaa6qu.png"
+        ],
+        "shy": [
+          "https://files.catbox.moe/xs36zt.png",
+          "https://files.catbox.moe/pbh9v8.png",
+          "https://files.catbox.moe/13hsrp.png",
+          "https://files.catbox.moe/irjthr.png"
+        ]
+      },
+      "Gói biểu cảm": {
+        "angry": [
+          "https://files.catbox.moe/jzh92p.png"
+        ],
+        "confused": [
+          "https://files.catbox.moe/8ot6b0.png"
+        ],
+        "crying": [
+          "https://files.catbox.moe/i45dvi.png"
+        ],
+        "happy": [
+          "https://files.catbox.moe/nffvtn.png"
+        ],
+        "shock": [
+          "https://files.catbox.moe/5cv1x8.png"
+        ]
+      }
+    }
+  },
+  "Nagi": {
+    "Tự sự": {
+      "Thường ngày": {
+        "beach-vacation": [
+          "https://files.catbox.moe/lo32ha.png",
+          "https://files.catbox.moe/v5zbus.png"
+        ],
+        "dont-bother-me": [
+          "https://files.catbox.moe/myfnei.png",
+          "https://files.catbox.moe/tjegku.png"
+        ],
+        "dont-want-to-live": [
+          "https://files.catbox.moe/eg2ze2.png",
+          "https://files.catbox.moe/craajq.png"
+        ],
+        "energetic-day": [
+          "https://files.catbox.moe/u46fev.png",
+          "https://files.catbox.moe/k628yw.png",
+          "https://files.catbox.moe/71se2g.png"
+        ],
+        "lie-down-first": [
+          "https://files.catbox.moe/28ikk0.png",
+          "https://files.catbox.moe/mmkzl6.png",
+          "https://files.catbox.moe/9ggkz3.png"
+        ],
+        "nagi-feels-beautiful": [
+          "https://files.catbox.moe/fqilu3.png",
+          "https://files.catbox.moe/cgy3cn.png"
+        ],
+        "nagi-feels-handsome": [
+          "https://files.catbox.moe/qcvckx.png",
+          "https://files.catbox.moe/dx6o8g.png",
+          "https://files.catbox.moe/917bxl.png"
+        ],
+        "supermodel-in-museum": [
+          "https://files.catbox.moe/4a6qvn.png",
+          "https://files.catbox.moe/udkyg4.png"
+        ]
+      }
+    },
+    "Biểu cảm": {
+      "Tachie": {
+        "angry": [
+          "https://files.catbox.moe/p2sdhk.png",
+          "https://files.catbox.moe/77pcmp.png",
+          "https://files.catbox.moe/qz3kyw.png",
+          "https://files.catbox.moe/84oiqb.png"
+        ],
+        "happy": [
+          "https://files.catbox.moe/sdwy2y.png",
+          "https://files.catbox.moe/073uhw.png",
+          "https://files.catbox.moe/wbqxc2.png",
+          "https://files.catbox.moe/34iccj.png"
+        ],
+        "neutral": [
+          "https://files.catbox.moe/zjjjip.png",
+          "https://files.catbox.moe/ls8sp5.png",
+          "https://files.catbox.moe/6tjc2x.png",
+          "https://files.catbox.moe/njttl9.png",
+          "https://files.catbox.moe/3r6cox.png",
+          "https://files.catbox.moe/osrngf.png",
+          "https://files.catbox.moe/h59p7y.png"
+        ],
+        "sad": [
+          "https://files.catbox.moe/cjvtn3.png",
+          "https://files.catbox.moe/3dp26e.png",
+          "https://files.catbox.moe/iw9wkk.png"
+        ],
+        "serious": [
+          "https://files.catbox.moe/aczei3.png",
+          "https://files.catbox.moe/wsa292.png",
+          "https://files.catbox.moe/o4i0x4.png"
+        ],
+        "shy": [
+          "https://files.catbox.moe/drp9yb.png",
+          "https://files.catbox.moe/ne2x7n.png",
+          "https://files.catbox.moe/avufd1.png"
+        ]
+      },
+      "Gói biểu cảm": {
+        "angry": [
+          "https://files.catbox.moe/bzph30.png"
+        ],
+        "confused": [
+          "https://files.catbox.moe/moebl2.png"
+        ],
+        "crying": [
+          "https://files.catbox.moe/evsh7y.png"
+        ],
+        "happy": [
+          "https://files.catbox.moe/luso47.png"
+        ],
+        "shock": [
+          "https://files.catbox.moe/ckmszi.png"
+        ]
+      }
+    }
+  },
+  "Sóc Phong": {
+    "Tự sự": {
+      "Thường ngày": {
+        "daily-calm-mind": [
+          "https://files.catbox.moe/lykj1h.png",
+          "https://files.catbox.moe/w1z9e6.png",
+          "https://files.catbox.moe/fsqyz2.png",
+          "https://files.catbox.moe/zlqb1d.png"
+        ],
+        "poker-king-k-with-nagi": [
+          "https://files.catbox.moe/v0gzu9.png"
+        ],
+        "tutoring-funpu-homework": [
+          "https://files.catbox.moe/8gg9ja.png",
+          "https://files.catbox.moe/fxmr7m.png",
+          "https://files.catbox.moe/7ju337.png"
+        ],
+        "zen-and-tranquility": [
+          "https://files.catbox.moe/wlz74l.png",
+          "https://files.catbox.moe/n4zqxf.png"
+        ]
+      }
+    },
+    "Biểu cảm": {
+      "Tachie": {
+        "angry": [
+          "https://files.catbox.moe/wstw76.png",
+          "https://files.catbox.moe/pxpkdx.png"
+        ],
+        "happy": [
+          "https://files.catbox.moe/1678f3.png",
+          "https://files.catbox.moe/i5k7r7.png"
+        ],
+        "neutral": [
+          "https://files.catbox.moe/sumkab.png",
+          "https://files.catbox.moe/1xdfaq.png"
+        ],
+        "sad": [
+          "https://files.catbox.moe/wcoani.png",
+          "https://files.catbox.moe/ma3kly.png"
+        ],
+        "serious": [
+          "https://files.catbox.moe/sumkab.png",
+          "https://files.catbox.moe/1xdfaq.png"
+        ],
+        "shy": [
+          "https://files.catbox.moe/zo8ugp.png",
+          "https://files.catbox.moe/ff6m04.png"
+        ]
+      },
+      "Gói biểu cảm": {
+        "angry": [
+          "https://files.catbox.moe/je6x17.png"
+        ],
+        "confused": [
+          "https://files.catbox.moe/5rugmb.png"
+        ],
+        "crying": [
+          "https://files.catbox.moe/fzd4ue.png"
+        ],
+        "happy": [
+          "https://files.catbox.moe/90wcvy.png"
+        ],
+        "shock": [
+          "https://files.catbox.moe/0kc7y4.png"
+        ]
+      }
+    }
+  },
+  "Balalaika": {
+    "Tự sự": {
+      "Thường ngày": {
+        "akihabara-captain": [
+          "https://files.catbox.moe/3jljw3.png",
+          "https://files.catbox.moe/fmdexa.png",
+          "https://files.catbox.moe/snqfxh.png"
+        ],
+        "contemplation": [
+          "https://files.catbox.moe/6m91yt.png",
+          "https://files.catbox.moe/i1pssx.png",
+          "https://files.catbox.moe/rv2jdv.png"
+        ],
+        "oppressive-gaze": [
+          "https://files.catbox.moe/ma3t88.png"
+        ],
+        "youre-in-trouble": [
+          "https://files.catbox.moe/rq7h34.png",
+          "https://files.catbox.moe/mwk788.png",
+          "https://files.catbox.moe/qqixjo.png"
+        ]
+      }
+    },
+    "Biểu cảm": {
+      "Tachie": {
+        "angry": [
+          "https://files.catbox.moe/lz7v4v.png"
+        ],
+        "happy": [
+          "https://files.catbox.moe/sfkahz.png",
+          "https://files.catbox.moe/z3sr24.png"
+        ],
+        "neutral": [
+          "https://files.catbox.moe/hzrfld.png",
+          "https://files.catbox.moe/a45r3r.png",
+          "https://files.catbox.moe/lz7v4v.png"
+        ],
+        "sad": [
+          "https://files.catbox.moe/u6xzee.png"
+        ],
+        "serious": [
+          "https://files.catbox.moe/xgihpf.png",
+          "https://files.catbox.moe/ydic37.png"
+        ],
+        "shy": [
+          "https://files.catbox.moe/4hcdgl.png",
+          "https://files.catbox.moe/ggjs3l.png"
+        ]
+      },
+      "Gói biểu cảm": {
+        "angry": [
+          "https://files.catbox.moe/cxxfan.png"
+        ],
+        "confused": [
+          "https://files.catbox.moe/oxn4hf.png"
+        ],
+        "crying": [
+          "https://files.catbox.moe/qp2so4.png"
+        ],
+        "happy": [
+          "https://files.catbox.moe/hprv7q.png"
+        ],
+        "shock": [
+          "https://files.catbox.moe/01o6a9.png"
+        ]
+      }
+    }
+  },
+  "Phần Phong": {
+    "Tự sự": {
+      "Thường ngày": {
+        "pov-what-are-you-looking-at": [
+          "https://files.catbox.moe/27qemw.png"
+        ],
+        "siblings-award-wall": [
+          "https://files.catbox.moe/ld2gg3.png",
+          "https://files.catbox.moe/pa9dya.png",
+          "https://files.catbox.moe/ydh10i.png",
+          "https://files.catbox.moe/s9pw54.png"
+        ]
+      }
+    },
+    "Biểu cảm": {
+      "Tachie": {
+        "angry": [
+          "https://files.catbox.moe/35r4vp.png",
+          "https://files.catbox.moe/pnfz38.png",
+          "https://files.catbox.moe/afbd9d.png"
+        ],
+        "happy": [
+          "https://files.catbox.moe/u0qib9.png",
+          "https://files.catbox.moe/bq32i7.png"
+        ],
+        "neutral": [
+          "https://files.catbox.moe/qdmhhn.png",
+          "https://files.catbox.moe/od01as.png",
+          "https://files.catbox.moe/ialbiu.png"
+        ],
+        "sad": [
+          "https://files.catbox.moe/0uy4gy.png",
+          "https://files.catbox.moe/imbutc.png"
+        ],
+        "serious": [
+          "https://files.catbox.moe/rt4y5s.png",
+          "https://files.catbox.moe/ojolcv.png",
+          "https://files.catbox.moe/odph6b.png"
+        ],
+        "shy": [
+          "https://files.catbox.moe/d1n5np.png",
+          "https://files.catbox.moe/z2p5e6.png"
+        ]
+      },
+      "Gói biểu cảm": {
+        "angry": [
+          "https://files.catbox.moe/b6f8wn.png"
+        ],
+        "confused": [
+          "https://files.catbox.moe/nsu343.png"
+        ],
+        "crying": [
+          "https://files.catbox.moe/ibtdl7.png"
+        ],
+        "happy": [
+          "https://files.catbox.moe/uobc0s.png"
+        ],
+        "shock": [
+          "https://files.catbox.moe/e2vyvq.png"
+        ]
+      }
+    }
+  }
+};</script>
+
+  <script type="text/babel" data-source="mock-data.jsx">
+// Mock data for Cuộc chiến hầu gái Akihabara BBS
+const MOCK_DATA = {
+  system: {
+    date: "2026-04-28",
+    time: "11:14",
+    location: "Akihabara・Chuo Dori"
+  },
+
+  organizations: {
+    "Ton Tokoton (Ton Ton Tei)": {
+      territory: "Phía đông ga Akihabara・Lối ra phố điện tử ~ Chuo Dori",
+      status: "⚔ Đang giao chiến với「Maidreamin」"
+    },
+    "Maidreamin": {
+      territory: "Phía tây ga Akihabara・Showa Dori ~ Suehirocho",
+      status: "🛡 Tư thế phòng thủ・Đang chiêu mộ người mới"
+    },
+    "ケバブマフィア": {
+      territory: "Xung quanh Akihabara UDX・Ngõ hẻm",
+      status: "🔍 Âm thầm quan sát・Chờ thời cơ hành động"
+    }
+  },
+
+  characters: {
+    "Nagomi (Hòa)": {
+      organization: "Ton Tokoton",
+      rank: "Hầu gái mới",
+      affection: 45,
+      relation: "Bạn bè",
+      location: "Ton Ton Tei・Nhà bếp"
+    },
+    "Ranko": {
+      organization: "Ton Tokoton",
+      rank: "Hầu gái No.1",
+      affection: 62,
+      relation: "Bạn thân",
+      location: "Akihabara・Đang tuần tra Chuo Dori"
+    },
+    "Shion (Tử Uyển)": {
+      organization: "Maidreamin",
+      rank: "Cán bộ",
+      affection: 18,
+      relation: "Người lạ",
+      location: "Trụ sở chính Maidreamin・Phòng VIP"
+    },
+    "ネルラ": {
+      organization: "Kebab Mafia",
+      rank: "Người bán tình báo",
+      affection: 33,
+      relation: "Người quen",
+      location: "Akihabara UDX・Trước quầy hàng"
+    }
+  },
+
+  posts: [
+    {
+      id: 1,
+      type: "character_post",
+      author: "Ranko (Ranko)",
+      color: "#D9773E",
+      rank: "Hầu gái No.1",
+      timestamp: "2026-04-28 10:58",
+      location: "Akihabara・Chuo Dori",
+      content: "Hôm nay lúc phát tờ rơi ở Chuo Dori, thấy người bên Maidreamin cũng đang kéo khách... Không khí đột nhiên trở nên căng thẳng. Nhưng với tư cách là No.1, tuyệt đối không thể nhượng bộ. Con phố này là địa bàn của Ton Ton Tei chúng ta.\n\nPhát xong tờ rơi thì đi cửa hàng tiện lợi mua bánh pudding, Ranko đại thắng lợi.",
+      trajectory: ["Ton Ton Tei", "Chuo Dori", "Cửa hàng Lawson Akihabara"],
+      replies: [
+        {
+          author: "Nagomi (Nago)",
+          content: "Tiền bối Ranko ngầu quá! Xin hãy mang cho em một cái bánh pudding với! 🍮",
+          color: "#7EB8DA"
+        }
+      ]
+    },
+    {
+      id: 2,
+      type: "news_post",
+      author: "Thông báo hệ thống",
+      color: "#E5C07B",
+      rank: "SYSTEM",
+      timestamp: "2026-04-28 09:30",
+      location: "Toàn khu vực Akihabara",
+      content: "【Tin nhanh】Đêm qua,「Maid Cafe Pure Heart」nằm ở Suehirocho đã tuyên bố đóng cửa. Theo tin nội bộ, cửa hàng này nghi ngờ bị cuốn vào tranh chấp thế lực nên buộc phải đóng cửa. Hiện tại, địa bàn cũ của nó đã trở thành tâm điểm tranh giành của các bên.",
+      trajectory: [],
+      replies: [
+        {
+          author: "Nerura",
+          content: "Ara, lại một nhà nữa gục ngã rồi. Con phố này thật sự không dịu dàng chút nào.",
+          color: "#C678DD"
+        },
+        {
+          author: "Ranko (Ranko)",
+          content: "Cá lớn nuốt cá bé, đây chính là quy củ của Akihabara.",
+          color: "#D9773E"
+        }
+      ]
+    },
+    {
+      id: 3,
+      type: "character_post",
+      author: "Nerura",
+      color: "#C678DD",
+      rank: "Người bán tình báo",
+      timestamp: "2026-04-28 08:15",
+      location: "Akihabara UDX・Trước quầy hàng",
+      content: "Vừa nướng kebab vừa nghe được tình báo thú vị. Nghe nói có một tổ chức mới định tiến vào Akihabara... Tên hình như là「Wonder Maid」gì đó?\n\nGiá của tình báo à... một xiên kebab là được rồi♪",
+      trajectory: ["Quầy hàng Kebab", "Akihabara UDX"],
+      replies: []
+    }
+  ]
+};
+
+window.MOCK_DATA = MOCK_DATA;
+
+</script>
+  <script type="text/babel" data-source="mvu-adapter.jsx">
+// mvu-adapter.jsx
+// Lớp điều hợp luồng dữ liệu: dịch MVU schema (khóa tiếng Trung) thành dạng mà component front-end mong đợi (khóa tiếng Anh)
+//
+//   stat_data ─┐
+//              │
+//              ▼
+//   adaptStatData() ──► front-end data (system / organizations / characters / posts)
+//
+// Chiến lược tương thích:
+//   - Trong iframe của trợ lý quán rượu: lấy stat_data của tầng hiện tại thông qua Mvu.getMvuData
+//   - Kiểm tra trên trình duyệt cục bộ (file:// hoặc python http.server): không phát hiện được giao diện Mvu, lùi về window.MOCK_DATA
+//   - Bất kỳ bước nào thất bại: in warn rồi dùng phương án dự phòng, component front-end không nhận biết được
+//
+// Toàn bộ loadData được phơi bày thành window.loadData, component App gọi bằng useEffect.
+
+// ─────────────────────────────────────────────────────────────────────────────
+// adaptStatData: schema tiếng Trung → dạng front-end tiếng Anh
+// ─────────────────────────────────────────────────────────────────────────────
+function adaptStatData(stat) {
+  if (!stat) return null;
+
+  return {
+    system: {
+      date:     _.get(stat, 'Biến hệ thống.Ngày tháng', ''),
+      time:     _.get(stat, 'Biến hệ thống.Thời gian', ''),
+      location: _.get(stat, 'Biến hệ thống.Vị trí hiện tại', ''),
+    },
+
+    organizations: _.mapValues(_.get(stat, 'Bảng tổ chức', {}), org => ({
+      territory: _.get(org, 'Phạm vi thế lực', ''),
+      status:    _.get(org, 'Trạng thái hiện tại', ''),
+      color:     _.get(org, 'color', '#D9773E'),
+    })),
+
+    characters: _.mapValues(_.get(stat, 'Bảng nhân vật', {}), char => ({
+      organization: _.get(char, 'Tổ chức trực thuộc', ''),
+      rank:         _.get(char, 'Cấp bậc', ''),
+      affection:    _.get(char, 'Độ hảo cảm', 0),
+      relation:     _.get(char, 'Mối quan hệ', 'Người lạ'),
+      location:     _.get(char, 'Vị trí hiện tại', ''),
+      color:        _.get(char, 'color', '#888888'),
+    })),
+
+    posts: _.get(stat, 'Luồng bài viết', []).map((post, i) => ({
+      id:         i + 1,
+      type:       _.get(post, 'Loại bài viết', 'character_post'),
+      author:     _.get(post, 'Tác giả', ''),
+      color:      _.get(post, 'color', '#D9773E'),
+      rank:       _.get(post, 'Cấp bậc', ''),
+      timestamp:  _.get(post, 'Dấu thời gian', ''),
+      location:   _.get(post, 'Vị trí hiện tại', ''),
+      content:    _.get(post, 'Nội dung bài viết', ''),
+      portraitHint:    _.get(post, 'Tachie', ''),
+      authorAffection: _.get(stat, ['Bảng nhân vật', _.get(post, 'Tác giả', ''), 'Độ hảo cảm'], 0),
+      trajectory: _.get(post, 'Quỹ đạo hoạt động', []),
+      replies:    _.get(post, 'Trả lời bài viết', []).map(r => ({
+        author:  _.get(r, 'character_reply', ''),
+        color:   _.get(r, 'color', '#888888'),
+        content: _.get(r, 'Nội dung trả lời', ''),
+      })),
+    })),
+  };
+}
+window.adaptStatData = adaptStatData;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// loadData: Lối vào chính, trả về Promise<frontEndData>
+//
+// Thiết kế chính:
+//   1) Không kiểm tra trước typeof Mvu —— Khoảnh khắc React useEffect kích hoạt có thể Mvu chưa được tiêm vào,
+//      phải await waitGlobalInitialized('Mvu') trước để đợi nó sẵn sàng.
+//   2) Quay ngược lại tầng assistant cuối cùng để lấy stat_data —— tầng user không mang trạng thái MVU.
+//   3) Bất kỳ khâu nào xảy ra lỗi → dùng phương án dự phòng MOCK_DATA.
+// ─────────────────────────────────────────────────────────────────────────────
+async function loadData() {
+  // Môi trường không phải quán rượu (xem trước file:// cục bộ): giao diện trợ lý quán rượu hoàn toàn không tồn tại, mock trực tiếp
+  if (
+    typeof waitGlobalInitialized !== 'function' ||
+    typeof getLastMessageId !== 'function' ||
+    typeof getChatMessages !== 'function'
+  ) {
+    console.info('[mvu-adapter] Môi trường không phải quán rượu, sử dụng MOCK_DATA');
+    return window.MOCK_DATA;
+  }
+
+  try {
+    // 1) Đợi framework MVU sẵn sàng
+    await waitGlobalInitialized('Mvu');
+
+    // 2) Quay ngược tìm tầng assistant cuối cùng (tầng user không có stat_data)
+    const lastMsgId = getLastMessageId();
+    const assistantMsgs = getChatMessages(`0-${lastMsgId}`, { role: 'assistant' });
+    const targetMsgId =
+      assistantMsgs.length > 0
+        ? assistantMsgs[assistantMsgs.length - 1].message_id
+        : lastMsgId;
+
+    // 3) Ưu tiên Mvu.getMvuData, hạ cấp getVariables
+    const variables =
+      typeof Mvu !== 'undefined' && typeof Mvu.getMvuData === 'function'
+        ? Mvu.getMvuData({ type: 'message', message_id: targetMsgId })
+        : getVariables({ type: 'message', message_id: targetMsgId });
+
+    // 4) Trích xuất stat_data (lodash mặc định tồn tại trong iframe trợ lý quán rượu, để an toàn thì dùng phương án dự phòng)
+    const stat =
+      typeof _ !== 'undefined' && _.get
+        ? _.get(variables, 'stat_data')
+        : variables && variables.stat_data;
+
+    if (!stat) throw new Error(`stat_data trống (target msg #${targetMsgId})`);
+
+    const adapted = adaptStatData(stat);
+    console.info('[mvu-adapter] Đã tải dữ liệu MVU', { targetMsgId, adapted });
+    return adapted;
+  } catch (e) {
+    console.warn('[mvu-adapter] Lấy MVU thất bại, lùi về MOCK_DATA：', e);
+    return window.MOCK_DATA;
+  }
+}
+window.loadData = loadData;// ─────────────────────────────────────────────────────────────────────────────
+// subscribeMvuUpdates: Lắng nghe thay đổi biến MVU, kích hoạt callback (để App thực hiện tự động làm mới)
+// Trong môi trường không phải quán rượu là no-op, trả về một hàm dispose rỗng
+//
+// Cùng một hố với loadData: Khoảnh khắc gọi Mvu có thể chưa được tiêm vào, vì vậy await bất đồng bộ nó sẵn sàng rồi mới liên kết.
+// ─────────────────────────────────────────────────────────────────────────────
+function subscribeMvuUpdates(onUpdate) {
+  if (typeof eventOn !== 'function' || typeof eventRemoveListener !== 'function') {
+    return () => {};
+  }
+
+  let disposed = false;
+  let dispose = () => { disposed = true; };
+
+  (async () => {
+    try {
+      if (typeof waitGlobalInitialized === 'function') {
+        await waitGlobalInitialized('Mvu');
+      }
+      if (disposed || typeof Mvu === 'undefined' || !Mvu.events) return;
+
+      // Chữ ký callback sự kiện khác nhau tùy theo phiên bản MVU, thống nhất đổi thành chạy lại loadData một lần, đơn giản và ổn định.
+      const handler = async () => {
+        try {
+          const data = await loadData();
+          onUpdate(data);
+        } catch (e) {
+          console.warn('[mvu-adapter] VARIABLE_UPDATE_ENDED Xử lý thất bại: ', e);
+        }
+      };
+
+      eventOn(Mvu.events.VARIABLE_UPDATE_ENDED, handler);
+      dispose = () =>
+        eventRemoveListener(Mvu.events.VARIABLE_UPDATE_ENDED, handler);
+    } catch (e) {
+      console.warn('[mvu-adapter] Lắng nghe biến MVU thất bại: ', e);
+    }
+  })();
+
+  return () => dispose();
+}
+window.subscribeMvuUpdates = subscribeMvuUpdates;
+
+</script>
+  <script type="text/babel" data-source="ascii-assets.jsx">
+// ASCII art assets and utility components
+const ASCII = {
+  // Top banner
+  banner: `
+╔══════════════════════════════════════════════════════════════════╗
+║  ░█▀▀░█░█░█▀▀░▀█▀░█▀▀░█▄█░░░█▀▄░█▀▄░█▀▀░░░▀█▀░█▀▀░█▀▄░█▄█  ║
+║  ░▀▀█░░█░░▀▀█░░█░░█▀▀░█░█░░░█▀▄░█▀▄░▀▀█░░░░█░░█▀▀░█▀▄░█░█  ║
+║  ░▀▀▀░░▀░░▀▀▀░░▀░░▀▀▀░▀░▀░░░▀▀░░▀▀░░▀▀▀░░░░▀░░▀▀▀░▀░▀░▀░▀  ║
+║            >>> Cuộc chiến hầu gái Akihabara · Thiết bị đầu cuối tình báo <<<            ║
+╚══════════════════════════════════════════════════════════════════╝`.trim(),
+
+  // Section headers
+  sectionTop:    '┌─────────────────────────────────────────────────────┐',
+  sectionBot:    '└─────────────────────────────────────────────────────┘',
+  sectionDiv:    '├─────────────────────────────────────────────────────┤',
+  
+  // Post borders (character_post - diary)
+  diaryTop:      '╭┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄╮',
+  diaryBot:      '╰┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄╯',
+  diaryDiv:      '┊···············································┊',
+
+  // Post borders (news_post)
+  newsTop:       '╔═══════════════════════════════════════════════════════╗',
+  newsBot:       '╚═══════════════════════════════════════════════════════╝',
+  newsDiv:       '╠═══════════════════════════════════════════════════════╣',
+
+  // Reply borders
+  replyMark:     '┃▌',
+
+  // Small decorations
+  bullet:        '►',
+  arrow:         '→',
+  cursor:        '█',
+  dot:           '·',
+  star:          '★',
+  diamond:       '◆',
+
+  // Trajectory arrow builder
+  trajectory: (arr) => arr.join(' → '),
+
+  // Rank badges
+  rankBadge: (rank) => `【${rank}】`,
+
+  // Mini separator
+  miniSep: '─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─',
+
+  // Status bar decorations  
+  statusLeft:  '◄',
+  statusRight: '►',
+};
+
+window.ASCII = ASCII;
+
+// --- Typing animation hook ---
+function useTypingEffect(text, speed = 30, trigger = true) {
+  const [displayed, setDisplayed] = React.useState('');
+  const [done, setDone] = React.useState(false);
+
+  React.useEffect(() => {
+    if (!trigger) { setDisplayed(''); setDone(false); return; }
+    setDisplayed('');
+    setDone(false);
+    let i = 0;
+    const iv = setInterval(() => {
+      i++;
+      setDisplayed(text.slice(0, i));
+      if (i >= text.length) { clearInterval(iv); setDone(true); }
+    }, speed);
+    return () => clearInterval(iv);
+  }, [text, speed, trigger]);
+
+  return [displayed, done];
+}
+window.useTypingEffect = useTypingEffect;
+
+// --- Blinking cursor component ---
+function BlinkCursor({ color = '#D9773E' }) {
+  const [on, setOn] = React.useState(true);
+  React.useEffect(() => {
+    const iv = setInterval(() => setOn(v => !v), 530);
+    return () => clearInterval(iv);
+  }, []);
+  return React.createElement('span', {
+    style: { color, opacity: on ? 1 : 0, fontWeight: 'bold' }
+  }, '█');
+}
+window.BlinkCursor = BlinkCursor;
+
+// --- Relation color mapping ---
+function getRelationColor(relation) {
+  const map = {
+    'Người lạ': '#666666',
+    'Quen biết': '#7EB8DA',
+    'Bạn bè': '#98C379',
+    'Bạn thân': '#E5C07B',
+    'Người yêu': '#E06C75'
+  };
+  return map[relation] || '#888';
+}
+window.getRelationColor = getRelationColor;
+
+// --- Affection bar ---
+function AffectionBar({ value, max = 100 }) {
+  const filled = Math.round((value / max) * 20);
+  const empty = 20 - filled;
+  const color = value > 80 ? '#E06C75' : value > 60 ? '#E5C07B' : value > 40 ? '#98C379' : '#7EB8DA';
+  return React.createElement('span', { style: { fontFamily: 'monospace' } },
+    React.createElement('span', { style: { color } }, '█'.repeat(filled)),
+    React.createElement('span', { style: { color: '#333' } }, '░'.repeat(empty)),
+    React.createElement('span', { style: { color: '#888', marginLeft: '4px' } }, `${value}/${max}`)
+  );
+}
+window.AffectionBar = AffectionBar;
+
+// --- Rank style map: Khớp kiểu dáng khác biệt theo từ khóa Cấp bậc ---
+// Nhạy cảm với thứ tự: Đặc biệt trước, chung sau, trả về ngay khi khớp đầu tiên
+const RANK_STYLE = [
+  { match: /SYSTEM|Thông báo hệ thống|Thông báo/i, icon: '⚡', accent: '#E5C07B', pulse: true,  invertBg: true },
+  { match: /Đầu sỏ|Đại ca|Cửa hàng trưởng|Chủ quán|Người kinh doanh/,    icon: '♛', accent: '#E5C07B', pulse: false },
+  { match: /No\.\s*1|Thủ tịch|ACE/i,            icon: '★', accent: '#E5C07B', pulse: false },
+  { match: /Phái võ đấu|Tay sai|Hộ vệ|Hộ vệ/,          icon: '✊', accent: '#FF6B6B', pulse: false },
+  { match: /Quân sư|Tham mưu|Tham mưu/,                icon: '♜', accent: '#C678DD', pulse: false },
+  { match: /Phó thủ|Nhân vật số hai|Thư ký|Cán bộ|Cán bộ/,    icon: '◇', accent: '#C678DD', pulse: false },
+  { match: /Phòng tình báo|Phòng tình báo|Nội tuyến|Gián điệp|Thám/,    icon: '✦', accent: '#7EB8DA', pulse: false },
+  { match: /Người mới|Kiến tập|Kiến tập/,                icon: '◦', accent: '#98C379', pulse: false },
+];
+
+function getRankStyle(rank) {
+  if (!rank) return null;
+  return RANK_STYLE.find(s => s.match.test(rank)) || null;
+}
+window.getRankStyle = getRankStyle;
+
+// --- RankBadge: Component render huy hiệu thống nhất ---
+// rank: Văn bản Cấp bậc; fallbackColor: Màu nền mặc định (thường là color của Tác giả); bracket: Có bao gồm 【】 không
+function RankBadge({ rank, fallbackColor, bracket = false }) {
+  if (!rank) return null;
+  const style = getRankStyle(rank);
+  const text = bracket ? `【${rank}】` : rank;
+
+  // Mặc định (không có ánh xạ khớp): Duy trì diện mạo ban đầu
+  if (!style) {
+    return React.createElement('span', {
+      style: {
+        color: '#0D0D0D', background: fallbackColor,
+        padding: '1px 6px', fontSize: '10px', fontWeight: 'bold',
+      }
+    }, text);
+  }
+
+  // SYSTEM v.v. cần đảo màu + xung: Nền tối chữ sáng
+  const baseStyle = style.invertBg
+    ? {
+        color: style.accent, background: '#0D0D0D',
+        padding: '1px 6px', fontSize: '10px', fontWeight: 'bold',
+        border: `1px solid ${style.accent}`,
+      }
+    : {
+        color: '#0D0D0D', background: fallbackColor,
+        padding: '1px 6px', fontSize: '10px', fontWeight: 'bold',
+        border: `1px solid ${style.accent}`,
+        boxShadow: `0 0 4px ${style.accent}66`,
+      };
+
+  return React.createElement('span', {
+    className: style.pulse ? 'rank-pulse' : undefined,
+    style: baseStyle,
+  },
+    React.createElement('span', { style: { marginRight: '3px' } }, style.icon),
+    text
+  );
+}
+window.RankBadge = RankBadge;
+
+</script>
+  <script type="text/babel" data-source="panels.jsx">
+// Collapsible panel components
+
+// --- CollapsibleSection: a terminal-style foldable panel ---
+function CollapsibleSection({ title, icon, defaultOpen = false, children, borderColor = '#D9773E' }) {
+  const [open, setOpen] = React.useState(defaultOpen);
+  const [animClass, setAnimClass] = React.useState(defaultOpen ? 'panel-open' : 'panel-closed');
+
+  const toggle = () => {
+    if (open) {
+      setAnimClass('panel-closing');
+      setTimeout(() => { setOpen(false); setAnimClass('panel-closed'); }, 250);
+    } else {
+      setOpen(true);
+      setAnimClass('panel-opening');
+      setTimeout(() => setAnimClass('panel-open'), 20);
+    }
+  };
+
+  const headerStyle = {
+    display: 'flex', alignItems: 'center', gap: '8px',
+    padding: '6px 10px', cursor: 'pointer', userSelect: 'none',
+    color: borderColor, fontWeight: 'bold',
+    borderBottom: open ? `1px solid ${borderColor}33` : 'none',
+    transition: 'background 0.2s',
+    background: 'transparent',
+  };
+
+  const bodyStyle = {
+    overflow: 'hidden',
+    maxHeight: (animClass === 'panel-open') ? '2000px' : (animClass === 'panel-opening' ? '2000px' : '0px'),
+    opacity: (animClass === 'panel-open' || animClass === 'panel-opening') ? 1 : 0,
+    transition: 'max-height 0.4s ease, opacity 0.3s ease',
+    padding: open ? '8px 10px' : '0 10px',
+  };
+
+  const indicator = open ? '[-]' : '[+]';
+
+  return React.createElement('div', {
+    style: {
+      border: `1px solid ${borderColor}44`,
+      marginBottom: '4px',
+      background: '#0D0D0D',
+    }
+  },
+    React.createElement('div', {
+      style: headerStyle,
+      onClick: toggle,
+      onMouseEnter: (e) => e.currentTarget.style.background = `${borderColor}11`,
+      onMouseLeave: (e) => e.currentTarget.style.background = 'transparent',
+    },
+      React.createElement('span', { style: { color: '#888', fontFamily: 'monospace', fontSize: '12px' } }, indicator),
+      React.createElement('span', null, icon || ''),
+      React.createElement('span', null, title),
+      React.createElement('span', { style: { marginLeft: 'auto', color: '#555', fontSize: '11px' } },
+        open ? 'Thu gọn' : 'Mở rộng'
+      )
+    ),
+    open && React.createElement('div', { style: bodyStyle }, children)
+  );
+}
+window.CollapsibleSection = CollapsibleSection;
+
+
+// --- StatusBar: the top-level collapsed terminal bar ---
+function StatusBar({ data, borderColor = '#D9773E', rightSlot }) {
+  const [expanded, setExpanded] = React.useState(false);
+  const sys = data.system;
+
+  const barStyle = {
+    display: 'flex', alignItems: 'center', gap: '12px',
+    padding: '8px 12px', cursor: 'pointer', userSelect: 'none',
+    background: '#0A0A0A',
+    borderBottom: `1px solid ${borderColor}66`,
+    color: '#AAA', fontSize: '13px',
+    transition: 'background 0.2s',
+  };
+
+  return React.createElement('div', null,
+    React.createElement('div', {
+      style: barStyle,
+      onClick: () => setExpanded(v => !v),
+      onMouseEnter: (e) => e.currentTarget.style.background = '#111',
+      onMouseLeave: (e) => e.currentTarget.style.background = '#0A0A0A',
+    },
+      React.createElement('span', { style: { color: borderColor, fontWeight: 'bold' } }, expanded ? '▼' : '►'),
+      React.createElement('span', { style: { color: borderColor } }, 'Thiết bị đầu cuối tình báo Akihabara'),
+      React.createElement('span', { style: { color: '#555' } }, '│'),
+      React.createElement('span', null, `📅 ${sys.date}`),
+      React.createElement('span', { style: { color: '#555' } }, '│'),
+      React.createElement('span', null, `⏰ ${sys.time}`),
+      React.createElement('span', { style: { color: '#555' } }, '│'),
+      React.createElement('span', null, `📍 ${sys.location || 'Chưa biết'}`),
+      React.createElement('span', {
+        style: { marginLeft: 'auto', display: 'inline-flex', alignItems: 'center' },
+        onClick: (e) => e.stopPropagation(),
+      },
+        rightSlot != null ? rightSlot : React.createElement(BlinkCursor, { color: borderColor })
+      )
+    ),
+    expanded && React.createElement(ExpandedTerminal, { data, borderColor })
+  );
+}
+window.StatusBar = StatusBar;
+
+
+// --- ExpandedTerminal: the full interface when statusbar is expanded ---
+function ExpandedTerminal({ data, borderColor }) {
+  return React.createElement('div', {
+    style: { background: '#0A0A0A', padding: '4px 0' }
+  },
+    // Bảng tổ chức
+    React.createElement(CollapsibleSection, {
+      title: 'Tổng quan tình báo tổ chức', icon: '🏴', borderColor,
+    },
+      React.createElement(OrgPanel, { orgs: data.organizations, borderColor })
+    ),
+    // Bảng nhân vật
+    React.createElement(CollapsibleSection, {
+      title: 'Hồ sơ nhân vật', icon: '👤', borderColor,
+    },
+      React.createElement(CharPanel, { chars: data.characters, borderColor })
+    ),
+    // Bảng bài viết
+    React.createElement(CollapsibleSection, {
+      title: 'Luồng tình báo bài viết', icon: '📋', borderColor,
+    },
+      React.createElement(PostFeed, { posts: data.posts, borderColor })
+    )
+  );
+}
+window.ExpandedTerminal = ExpandedTerminal;
+
+</script>
+  <script type="text/babel" data-source="data-panels.jsx">
+// Organization and Character sub-panels
+
+function OrgPanel({ orgs, borderColor }) {
+  const entries = Object.entries(orgs);
+  return React.createElement('div', { style: { fontSize: '13px' } },
+    React.createElement('pre', {
+      style: { color: borderColor, margin: '0 0 6px 0', fontSize: '11px', lineHeight: 1.4 }
+    }, ASCII.sectionTop),
+    entries.map(([name, info], i) =>
+      React.createElement('div', { key: name, style: { marginBottom: i < entries.length - 1 ? '8px' : 0 } },
+        React.createElement('div', { style: { display: 'flex', gap: '8px', alignItems: 'baseline' } },
+          React.createElement('span', { style: { color: borderColor } }, ASCII.bullet),
+          React.createElement('span', { style: { color: '#E5C07B', fontWeight: 'bold' } }, name),
+        ),
+        React.createElement('div', { style: { paddingLeft: '20px', color: '#AAA' } },
+          React.createElement('div', null,
+            React.createElement('span', { style: { color: '#666' } }, 'Phạm vi thế lực: '),
+            info.territory
+          ),
+          React.createElement('div', null,
+            React.createElement('span', { style: { color: '#666' } }, 'Trạng thái hiện tại: '),
+            React.createElement('span', { style: { color: '#98C379' } }, info.status)
+          ),
+        ),
+        i < entries.length - 1 && React.createElement('pre', {
+          style: { color: '#333', margin: '6px 0 2px 0', fontSize: '11px' }
+        }, ASCII.miniSep)
+      )
+    ),
+    React.createElement('pre', {
+      style: { color: borderColor, margin: '6px 0 0 0', fontSize: '11px', lineHeight: 1.4 }
+    }, ASCII.sectionBot)
+  );
+}
+window.OrgPanel = OrgPanel;
+
+
+function CharPanel({ chars, borderColor }) {
+  const entries = Object.entries(chars);
+  return React.createElement('div', { style: { fontSize: '13px' } },
+    React.createElement('pre', {
+      style: { color: borderColor, margin: '0 0 6px 0', fontSize: '11px', lineHeight: 1.4 }
+    }, ASCII.sectionTop),
+    entries.map(([name, info], i) =>
+      React.createElement('div', { key: name, style: { marginBottom: '8px' } },
+        // Name + rank
+        React.createElement('div', { style: { display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' } },
+          React.createElement('span', { style: { color: borderColor } }, ASCII.diamond),
+          React.createElement('span', { style: { color: '#E5C07B', fontWeight: 'bold' } }, name),
+          React.createElement(RankBadge, { rank: info.rank, fallbackColor: info.color || borderColor, bracket: false }),
+        ),
+        // Details
+        React.createElement('div', { style: { paddingLeft: '20px', color: '#AAA', lineHeight: 1.7 } },
+          React.createElement('div', null,
+            React.createElement('span', { style: { color: '#666' } }, 'Trực thuộc: '),
+            info.organization
+          ),
+          React.createElement('div', { style: { display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' } },
+            React.createElement('span', { style: { color: '#666' } }, 'Hảo cảm: '),
+            React.createElement(AffectionBar, { value: info.affection }),
+          ),
+          React.createElement('div', null,
+            React.createElement('span', { style: { color: '#666' } }, 'Mối quan hệ: '),
+            React.createElement('span', { style: { color: getRelationColor(info.relation) } }, info.relation),
+          ),
+          React.createElement('div', null,
+            React.createElement('span', { style: { color: '#666' } }, 'Vị trí: '),
+            React.createElement('span', { style: { color: '#7EB8DA' } }, info.location),
+          ),
+        ),
+        i < entries.length - 1 && React.createElement('pre', {
+          style: { color: '#333', margin: '6px 0 2px 0', fontSize: '11px' }
+        }, ASCII.miniSep)
+      )
+    ),
+    React.createElement('pre', {
+      style: { color: borderColor, margin: '6px 0 0 0', fontSize: '11px', lineHeight: 1.4 }
+    }, ASCII.sectionBot)
+  );
+}
+window.CharPanel = CharPanel;
+
+</script>
+  <script type="text/babel" data-source="portrait.jsx">
+// portrait.jsx
+// Chọn ảnh Tachie + Lightbox. Luồng dữ liệu: Bài viết.Tachie(hint) + Tác giả + Độ hảo cảm của Tác giả → pickPortrait → url|null
+//   Dữ liệu pool đến từ window.PORTRAIT_POOL (build.mjs nội tuyến).
+//   Công tắc tổng window.__PORTRAIT_ENABLED__ (App đồng bộ theo tweaks.showPortraits; undefined coi như bật).
+//
+// Cổng: A=Quy tắc mềm (khuyên trong rule "Từ vựng Tachie" của sách thế giới); B=Trọng số cứng của file này (không token, đáng tin cậy nhất).
+// Riêng tư(NSFW): Ngưỡng Độ hảo cảm + Van xác suất thắt chặt kép, mặc định nghiêm ngặt, thà thiếu còn hơn ẩu.
+// Chọn ảnh đối với (name,hint) dùng hạt giống ngẫu nhiên, kết quả ổn định (cùng một bài viết render lặp lại không bị rung), nhưng vẫn đọc công tắc tổng toàn cục.
+
+// ── Hằng số có thể điều chỉnh (điều chỉnh ở đây sau) ──
+const PORTRAIT_TUNING = {
+  "Ngưỡng Độ hảo cảm Riêng tư": 81, // Độ hảo cảm ≥ giá trị này (Người yêu) mới có thể ra ảnh Riêng tư, nếu không sẽ hạ cấp
+  "Xác suất Riêng tư": 0.30,     // Sau khi đạt ngưỡng, ảnh Riêng tư vẫn chỉ ra thật theo xác suất này, phần còn lại hạ cấp
+  "Xác suất Thường ngày": 0.50,     // Tự sự·Thường ngày ra ảnh theo xác suất này, nếu không hạ cấp thành biểu cảm
+  // Pool mặc định biểu cảm(expression): Luôn ra, không đặt cổng xác suất (khuyến khích dùng nhiều)
+};
+
+const PLACEHOLDER_PREFIX = 'https://placeholder.local/';
+
+// Liệt kê tiếng Anh loại biểu cảm (Từ thông dụng LLM; trúng là đi vào pool biểu cảm)
+// Tachie: neutral/happy/angry/sad/shy/serious; Gói biểu cảm(Chibi): angry/confused/crying/happy/shock
+const EXPRESSION_KEYS = ['neutral', 'happy', 'angry', 'sad', 'shy', 'serious', 'shock', 'confused', 'crying'];
+
+// ── Hạt giống ngẫu nhiên: Để việc chọn ảnh/phán đoán xác suất của (name,hint) có thể tái hiện ──
+function _hashSeed(str) {
+  let h = 1779033703 ^ str.length;
+  for (let i = 0; i < str.length; i++) {
+    h = Math.imul(h ^ str.charCodeAt(i), 3432918353);
+    h = (h << 13) | (h >>> 19);
+  }
+  return h >>> 0;
+}
+function _mulberry32(a) {
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function _portraitPool() {
+  return (typeof window !== 'undefined' && window.PORTRAIT_POOL) || {};
+}
+
+function _pickRandom(arr, rand) {
+  if (!Array.isArray(arr) || arr.length === 0) return null;
+  return arr[Math.floor((rand ? rand() : Math.random()) * arr.length)];
+}
+
+// Tìm theo liệt kê tiếng Anh trong không gian tên "Biểu cảm" của nhân vật nào đó (không phân biệt chữ hoa chữ thường)
+function _findExpression(charPool, hint, rand) {
+  const exp = charPool['Biểu cảm'];
+  if (!exp) return null;
+  const want = String(hint).trim().toLowerCase();
+  for (const group of Object.values(exp)) {           // group: Tachie / Gói biểu cảm
+    for (const [k, urls] of Object.entries(group)) {
+      if (k.toLowerCase() === want) return _pickRandom(urls, rand);
+    }
+  }
+  return null;
+}
+
+// Khớp mờ hint trong không gian tên tự sự (Thường ngày/Riêng tư) → { url, Riêng tư } | null
+function _findNarrative(charPool, hint, rand) {
+  const narr = charPool['Tự sự'];
+  if (!narr) return null;
+  const wantLc = String(hint).trim().toLowerCase();
+  let exact = null, loose = null;
+  for (const [bucket, themes] of Object.entries(narr)) { // bucket: Thường ngày | Riêng tư
+    const Riêng_tư = bucket === 'Riêng tư';
+    for (const [theme, urls] of Object.entries(themes)) {
+      const tl = theme.toLowerCase();
+      if (tl === wantLc) exact = { urls, "Riêng tư": Riêng_tư };
+      else if (!loose && (tl.includes(wantLc) || wantLc.includes(tl))) loose = { urls, "Riêng tư": Riêng_tư };
+    }
+  }
+  const hit = exact || loose;
+  if (!hit) return null;
+  return { url: _pickRandom(hit.urls, rand), "Riêng tư": hit['Riêng tư'] };
+}
+
+// Dự phòng mềm ②: Lấy một ảnh biểu cảm bất kỳ của nhân vật đó
+function _anyExpression(charPool, rand) {
+  const exp = charPool['Biểu cảm'];
+  if (!exp) return null;
+  for (const group of Object.values(exp)) {
+    for (const urls of Object.values(group)) {
+      const u = _pickRandom(urls, rand);
+      if (u) return u;
+    }
+  }
+  return null;
+}
+
+// Hàm chính: Trả về url hình ảnh hoặc null. Không bao giờ ném lỗi, không bao giờ để trống.
+// seed truyền định danh ổn định của bài viết (như Dấu thời gian): Để cổng xác suất thực sự phân phối theo xác suất giữa các bài viết khác nhau,
+// Cùng một bài viết render lặp lại lại ổn định không rung.
+function pickPortrait(name, hint, affection, seed) {
+  if (typeof window !== 'undefined' && window.__PORTRAIT_ENABLED__ === false) return null; // Công tắc tổng tắt
+  if (!name || !hint) return null;                                                          // hint rỗng=không kèm ảnh
+  const h = String(hint).trim();
+  if (!h) return null;
+
+  const charPool = _portraitPool()[name];
+  if (!charPool) return null;                       // Trong pool của nhân vật đó hoàn toàn không có → null
+
+  const rand = _mulberry32(_hashSeed(name + '|' + h + '|' + (seed || ''))); // Hạt giống ngẫu nhiên, ổn định đối với bài viết đó
+
+  // 1) Loại biểu cảm (liệt kê tiếng Anh): Tần suất cao luôn ra
+  if (EXPRESSION_KEYS.includes(h.toLowerCase())) {
+    return _findExpression(charPool, h, rand) || _anyExpression(charPool, rand);
+  }
+
+  // 2) Loại tự sự: Khớp mờ Thường ngày/Riêng tư + Cổng B
+  const narr = _findNarrative(charPool, h, rand);
+  if (narr && narr.url) {
+    if (narr['Riêng tư']) {
+      const aff = Number(affection) || 0;
+      if (aff < PORTRAIT_TUNING['Ngưỡng Độ hảo cảm Riêng tư']) return _anyExpression(charPool, rand);  // Mối quan hệ chưa đến → hạ cấp
+      if (rand() > PORTRAIT_TUNING['Xác suất Riêng tư']) return _anyExpression(charPool, rand);     // Chưa trúng xác suất → hạ cấp
+      return narr.url;                                                                   // Qua hai cổng → ra Riêng tư
+    }
+    if (rand() > PORTRAIT_TUNING['Xác suất Thường ngày']) return _anyExpression(charPool, rand);        // Thường ngày chưa trúng xác suất → hạ cấp
+    return narr.url;
+  }
+
+  // 3) Dự phòng mềm cấp ba: Không khớp được tự sự → biểu cảm bất kỳ → null
+  return _anyExpression(charPool, rand);
+}
+window.pickPortrait = pickPortrait;
+
+function isPlaceholderUrl(url) {
+  return typeof url === 'string' && url.indexOf(PLACEHOLDER_PREFIX) === 0;
+}
+window.isPlaceholderUrl = isPlaceholderUrl;
+
+// ── Tệp đính kèm nội tuyến bài viết: Liên kết "Tệp đính kèm hình ảnh" phong cách BBS cũ, nhấp để bật lightbox ──
+function PortraitAttachment({ url, color, onOpen }) {
+  if (!url) return null;
+  const linkStyle = {
+    marginTop: '8px', display: 'inline-flex', alignItems: 'center', gap: '4px',
+    color: '#888', fontSize: '12px', fontFamily: 'monospace', cursor: 'pointer',
+    padding: '3px 8px', border: `1px dashed ${color}44`, background: '#0d0d0d',
+    transition: 'color 0.2s, border-color 0.2s',
+  };
+  const label = isPlaceholderUrl(url) ? '🚧 Tachie chờ tải lên' : '📎 Tệp đính kèm hình ảnh';
+  return React.createElement('span', {
+    style: linkStyle,
+    onClick: onOpen,
+    onMouseEnter: (e) => { e.currentTarget.style.color = color; e.currentTarget.style.borderColor = `${color}88`; },
+    onMouseLeave: (e) => { e.currentTarget.style.color = '#888'; e.currentTarget.style.borderColor = `${color}44`; },
+  }, label);
+}
+window.PortraitAttachment = PortraitAttachment;
+
+// ── Lightbox: Nhấp vào tệp đính kèm để phóng to (fixed bao phủ, thoát khỏi bất kỳ vùng chứa nào trong iframe) ──
+function PortraitLightbox({ url, onClose }) {
+  if (!url) return null;
+  const placeholder = isPlaceholderUrl(url);
+  return React.createElement('div', {
+    onClick: onClose,
+    style: {
+      position: 'fixed', inset: 0, zIndex: 9999, background: 'rgba(0,0,0,0.88)',
+      display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px', cursor: 'zoom-out',
+    },
+  },
+    placeholder
+      ? React.createElement('div', {
+          style: { color: '#888', textAlign: 'center', fontFamily: 'monospace', fontSize: '14px', lineHeight: 1.8 },
+        },
+          React.createElement('div', { style: { fontSize: '40px' } }, '🚧'),
+          React.createElement('div', null, 'Tachie chờ tải lên'),
+          React.createElement('div', { style: { color: '#555', fontSize: '11px', wordBreak: 'break-all', maxWidth: '80vw', marginTop: '4px' } }, url),
+        )
+      : React.createElement('img', {
+          src: url,
+          onClick: (e) => e.stopPropagation(),
+          style: { maxWidth: '92vw', maxHeight: '92vh', objectFit: 'contain', boxShadow: '0 0 30px rgba(0,0,0,0.8)', cursor: 'default' },
+        })
+  );
+}
+window.PortraitLightbox = PortraitLightbox;
+
+</script>
+  <script type="text/babel" data-source="posts.jsx">
+// Post feed and individual post components
+
+function PostFeed({ posts, borderColor }) {
+  const [page, setPage] = React.useState(0);
+  const perPage = 3;
+  const total = posts.length;
+  const visible = posts.slice(page * perPage, (page + 1) * perPage);
+
+  return React.createElement('div', null,
+    visible.map((post, i) =>
+      React.createElement('div', { key: post.id, style: { marginBottom: '10px' } },
+        post.type === 'character_post'
+          ? React.createElement(CharacterPost, { post, borderColor })
+          : React.createElement(NewsPost, { post, borderColor }),
+      )
+    ),
+    total > perPage && React.createElement('div', {
+      style: { display: 'flex', justifyContent: 'center', gap: '16px', padding: '8px 0', color: '#666', fontSize: '12px' }
+    },
+      React.createElement('span', {
+        style: { cursor: page > 0 ? 'pointer' : 'default', color: page > 0 ? borderColor : '#333' },
+        onClick: () => page > 0 && setPage(p => p - 1)
+      }, '◄ Trang trước'),
+      React.createElement('span', null, `${page + 1}/${Math.ceil(total / perPage)}`),
+      React.createElement('span', {
+        style: { cursor: (page + 1) * perPage < total ? 'pointer' : 'default', color: (page + 1) * perPage < total ? borderColor : '#333' },
+        onClick: () => (page + 1) * perPage < total && setPage(p => p + 1)
+      }, 'Trang sau ►'),
+    )
+  );
+}
+window.PostFeed = PostFeed;
+
+
+// --- Character Post (diary style) ---
+function CharacterPost({ post, borderColor }) {
+  const c = post.color || borderColor;
+  const [collapsed, setCollapsed] = React.useState(false);
+  const [lightboxUrl, setLightboxUrl] = React.useState(null);
+  const portraitUrl = pickPortrait(post.author, post.portraitHint, post.authorAffection, post.timestamp || post.id);return React.createElement('div', {
+    style: {
+      background: 'linear-gradient(135deg, #1a1410 0%, #12100e 100%)',
+      border: `1px solid ${c}44`,
+      position: 'relative',
+      overflow: 'hidden',
+    }
+  },
+    // Paper texture overlay
+    React.createElement('div', {
+      style: {
+        position: 'absolute', inset: 0, opacity: 0.03, pointerEvents: 'none',
+        backgroundImage: `repeating-linear-gradient(0deg, transparent, transparent 3px, ${c} 3px, ${c} 4px)`,
+      }
+    }),
+    // Header
+    React.createElement('div', {
+      style: {
+        display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 10px',
+        borderBottom: `1px dashed ${c}33`, cursor: 'pointer', flexWrap: 'wrap',
+      },
+      onClick: () => setCollapsed(v => !v),
+    },
+      React.createElement('span', { style: { color: '#555', fontSize: '11px', fontFamily: 'monospace' } }, collapsed ? '[+]' : '[-]'),
+      React.createElement('span', { style: { color: c, fontWeight: 'bold' } }, post.author),
+      React.createElement(RankBadge, { rank: post.rank, fallbackColor: c, bracket: true }),
+      React.createElement('span', { style: { color: '#555', fontSize: '11px', marginLeft: 'auto' } }, post.timestamp),
+    ),
+    !collapsed && React.createElement('div', { style: { padding: '10px 12px', position: 'relative' } },
+      // Location
+      React.createElement('div', { style: { color: '#7EB8DA', fontSize: '11px', marginBottom: '6px' } },
+        `📍 ${post.location}`
+      ),
+      // Content (italic for diary)
+      React.createElement('div', {
+        style: {
+          color: '#CCC', fontStyle: 'italic', lineHeight: 1.7, whiteSpace: 'pre-wrap',
+          padding: '8px 0', borderTop: `1px dotted ${c}22`, borderBottom: `1px dotted ${c}22`,
+          margin: '4px 0',
+        }
+      }, post.content),
+      // Phụ kiện Tachie (nhấp để phóng to)
+      portraitUrl && React.createElement(PortraitAttachment, {
+        url: portraitUrl, color: c, onOpen: () => setLightboxUrl(portraitUrl),
+      }),
+      // Trajectory
+      post.trajectory && post.trajectory.length > 0 && React.createElement('div', {
+        style: { color: '#888', fontSize: '12px', marginTop: '8px' }
+      },
+        React.createElement('span', { style: { color: '#666' } }, '🗺 Quỹ đạo: '),
+        React.createElement('span', { style: { color: '#E5C07B' } }, ASCII.trajectory(post.trajectory))
+      ),
+      // Replies
+      post.replies && post.replies.length > 0 && React.createElement(ReplySection, { replies: post.replies, borderColor: c })
+    ),
+    React.createElement(PortraitLightbox, { url: lightboxUrl, onClose: () => setLightboxUrl(null) }),
+  );
+}
+window.CharacterPost = CharacterPost;
+
+
+// --- News Post (headline style) ---
+function NewsPost({ post, borderColor }) {
+  const c = post.color || borderColor;
+  const [collapsed, setCollapsed] = React.useState(false);
+
+  return React.createElement('div', {
+    style: {
+      background: '#0D0D0D',
+      border: `1px solid ${c}66`,
+      borderLeft: `3px solid ${c}`,
+    }
+  },
+    // Header with heavy ASCII
+    React.createElement('pre', {
+      style: { color: c, margin: 0, padding: '4px 10px 0', fontSize: '10px', lineHeight: 1.2, overflow: 'hidden' }
+    }, '╔══════════════════════ BREAKING NEWS ══════════════════════╗'),
+    React.createElement('div', {
+      style: {
+        display: 'flex', alignItems: 'center', gap: '8px', padding: '6px 10px',
+        cursor: 'pointer', flexWrap: 'wrap',
+      },
+      onClick: () => setCollapsed(v => !v),
+    },
+      React.createElement('span', { style: { color: '#555', fontSize: '11px', fontFamily: 'monospace' } }, collapsed ? '[+]' : '[-]'),
+      React.createElement('span', { style: { color: c, fontWeight: 'bold', fontSize: '15px' } }, '⚡ ' + post.author),
+      React.createElement(RankBadge, { rank: post.rank, fallbackColor: c, bracket: false }),
+      React.createElement('span', { style: { color: '#555', fontSize: '11px', marginLeft: 'auto' } }, post.timestamp),
+    ),
+    !collapsed && React.createElement('div', { style: { padding: '6px 12px 10px' } },
+      React.createElement('pre', {
+        style: { color: `${c}66`, margin: '0 0 6px 0', fontSize: '10px' }
+      }, '╠═══════════════════════════════════════════════════════════╣'),
+      React.createElement('div', {
+        style: { color: '#DDD', lineHeight: 1.7, whiteSpace: 'pre-wrap' }
+      }, post.content),
+      React.createElement('pre', {
+        style: { color: `${c}66`, margin: '8px 0 0 0', fontSize: '10px' }
+      }, '╚═══════════════════════════════════════════════════════════╝'),
+      post.replies && post.replies.length > 0 && React.createElement(ReplySection, { replies: post.replies, borderColor: c })
+    ),
+  );
+}
+window.NewsPost = NewsPost;
+
+
+// --- Reply Section (BBS floor style) ---
+function ReplySection({ replies, borderColor }) {
+  const [expanded, setExpanded] = React.useState(false);
+
+  return React.createElement('div', { style: { marginTop: '10px' } },
+    React.createElement('div', {
+      style: {
+        color: '#666', fontSize: '12px', cursor: 'pointer', userSelect: 'none',
+        display: 'flex', alignItems: 'center', gap: '6px',
+      },
+      onClick: () => setExpanded(v => !v),
+    },
+      React.createElement('span', null, expanded ? '▼' : '►'),
+      React.createElement('span', null, `Trả lời bài viết (${replies.length} tầng)`),
+    ),
+    expanded && React.createElement('div', { style: { marginTop: '6px' } },
+      replies.map((reply, i) =>
+        React.createElement('div', {
+          key: i,
+          style: {
+            display: 'flex', gap: '8px', padding: '6px 0 6px 8px',
+            borderLeft: `2px solid ${reply.color || borderColor}44`,
+            marginBottom: '4px', fontSize: '13px',
+          }
+        },
+          React.createElement('div', null,
+            React.createElement('div', { style: { display: 'flex', gap: '6px', alignItems: 'center', marginBottom: '2px' } },
+              React.createElement('span', { style: { color: '#555', fontSize: '10px', fontFamily: 'monospace' } }, `${i + 1}F`),
+              React.createElement('span', { style: { color: reply.color || borderColor, fontWeight: 'bold', fontSize: '12px' } }, reply.author),
+            ),
+            React.createElement('div', { style: { color: '#BBB' } }, reply.content),
+          )
+        )
+      )
+    )
+  );
+}
+window.ReplySection = ReplySection;
+
+</script>
+  <script type="text/babel" data-source="tweaks-panel.jsx">
+
+// tweaks-panel.jsx
+// Reusable Tweaks shell + form-control helpers.
+//
+// Owns the host protocol (listens for __activate_edit_mode / __deactivate_edit_mode,
+// posts __edit_mode_available / __edit_mode_set_keys / __edit_mode_dismissed) so
+// individual prototypes don't re-roll it. Ships a consistent set of controls so you
+// don't hand-draw <input type="range">, segmented radios, steppers, etc.
+//
+// Usage (in an HTML file that loads React + Babel):
+//
+//   const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+//     "primaryColor": "#D97757",
+//     "fontSize": 16,
+//     "density": "regular",
+//     "dark": false
+//   }/*EDITMODE-END*/;
+//
+//   function App() {
+//     const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+//     return (
+//       <div style={{ fontSize: t.fontSize, color: t.primaryColor }}>
+//         Hello
+//         <TweaksPanel>
+//           <TweakSection label="Typography" />
+//           <TweakSlider label="Font size" value={t.fontSize} min={10} max={32} unit="px"
+//                        onChange={(v) => setTweak('fontSize', v)} />
+//           <TweakRadio  label="Density" value={t.density}
+//                        options={['compact', 'regular', 'comfy']}
+//                        onChange={(v) => setTweak('density', v)} />
+//           <TweakSection label="Theme" />
+//           <TweakColor  label="Primary" value={t.primaryColor}
+//                        onChange={(v) => setTweak('primaryColor', v)} />
+//           <TweakToggle label="Dark mode" value={t.dark}
+//                        onChange={(v) => setTweak('dark', v)} />
+//         </TweaksPanel>
+//       </div>
+//     );
+//   }
+//
+// ─────────────────────────────────────────────────────────────────────────────
+
+const __TWEAKS_STYLE = `
+  .twk-panel{position:fixed;right:16px;bottom:16px;z-index:2147483646;width:280px;
+    max-height:520px;display:flex;flex-direction:column;
+    background:rgba(250,249,247,.78);color:#29261b;
+    -webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);
+    border:.5px solid rgba(255,255,255,.6);border-radius:14px;
+    box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 12px 40px rgba(0,0,0,.18);
+    font:11.5px/1.4 ui-sans-serif,system-ui,-apple-system,sans-serif;overflow:hidden}
+  .twk-hd{display:flex;align-items:center;justify-content:space-between;
+    padding:10px 8px 10px 14px;cursor:move;user-select:none}
+  .twk-hd b{font-size:12px;font-weight:600;letter-spacing:.01em}
+  .twk-x{appearance:none;border:0;background:transparent;color:rgba(41,38,27,.55);
+    width:22px;height:22px;border-radius:6px;cursor:default;font-size:13px;line-height:1}
+  .twk-x:hover{background:rgba(0,0,0,.06);color:#29261b}
+  .twk-body{padding:2px 14px 14px;display:flex;flex-direction:column;gap:10px;
+    overflow-y:auto;overflow-x:hidden;min-height:0;
+    scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.15) transparent}
+  .twk-body::-webkit-scrollbar{width:8px}
+  .twk-body::-webkit-scrollbar-track{background:transparent;margin:2px}
+  .twk-body::-webkit-scrollbar-thumb{background:rgba(0,0,0,.15);border-radius:4px;
+    border:2px solid transparent;background-clip:content-box}
+  .twk-body::-webkit-scrollbar-thumb:hover{background:rgba(0,0,0,.25);
+    border:2px solid transparent;background-clip:content-box}
+  .twk-row{display:flex;flex-direction:column;gap:5px}
+  .twk-row-h{flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+  .twk-lbl{display:flex;justify-content:space-between;align-items:baseline;
+    color:rgba(41,38,27,.72)}
+  .twk-lbl>span:first-child{font-weight:500}
+  .twk-val{color:rgba(41,38,27,.5);font-variant-numeric:tabular-nums}
+
+  .twk-sect{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:rgba(41,38,27,.45);padding:10px 0 0}
+  .twk-sect:first-child{padding-top:0}
+
+  .twk-field{appearance:none;width:100%;height:26px;padding:0 8px;
+    border:.5px solid rgba(0,0,0,.1);border-radius:7px;
+    background:rgba(255,255,255,.6);color:inherit;font:inherit;outline:none}
+  .twk-field:focus{border-color:rgba(0,0,0,.25);background:rgba(255,255,255,.85)}
+  select.twk-field{padding-right:22px;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path fill='rgba(0,0,0,.5)' d='M0 0h10L5 6z'/></svg>");
+    background-repeat:no-repeat;background-position:right 8px center}
+
+  .twk-slider{appearance:none;-webkit-appearance:none;width:100%;height:4px;margin:6px 0;
+    border-radius:999px;background:rgba(0,0,0,.12);outline:none}
+  .twk-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
+    width:14px;height:14px;border-radius:50%;background:#fff;
+    border:.5px solid rgba(0,0,0,.12);box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:default}
+  .twk-slider::-moz-range-thumb{width:14px;height:14px;border-radius:50%;
+    background:#fff;border:.5px solid rgba(0,0,0,.12);box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:default}
+
+  .twk-seg{position:relative;display:flex;padding:2px;border-radius:8px;
+    background:rgba(0,0,0,.06);user-select:none}
+  .twk-seg-thumb{position:absolute;top:2px;bottom:2px;border-radius:6px;
+    background:rgba(255,255,255,.9);box-shadow:0 1px 2px rgba(0,0,0,.12);
+    transition:left .15s cubic-bezier(.3,.7,.4,1),width .15s}
+  .twk-seg.dragging .twk-seg-thumb{transition:none}
+  .twk-seg button{appearance:none;position:relative;z-index:1;flex:1;border:0;
+    background:transparent;color:inherit;font:inherit;font-weight:500;min-height:22px;
+    border-radius:6px;cursor:default;padding:4px 6px;line-height:1.2;
+    overflow-wrap:anywhere}
+
+  .twk-toggle{position:relative;width:32px;height:18px;border:0;border-radius:999px;
+    background:rgba(0,0,0,.15);transition:background .15s;cursor:default;padding:0}
+  .twk-toggle[data-on="1"]{background:#34c759}
+  .twk-toggle i{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;
+    background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+  .twk-toggle[data-on="1"] i{transform:translateX(14px)}
+
+  .twk-num{display:flex;align-items:center;height:26px;padding:0 0 0 8px;
+    border:.5px solid rgba(0,0,0,.1);border-radius:7px;background:rgba(255,255,255,.6)}
+  .twk-num-lbl{font-weight:500;color:rgba(41,38,27,.6);cursor:ew-resize;
+    user-select:none;padding-right:8px}
+  .twk-num input{flex:1;min-width:0;height:100%;border:0;background:transparent;
+    font:inherit;font-variant-numeric:tabular-nums;text-align:right;padding:0 8px 0 0;
+    outline:none;color:inherit;-moz-appearance:textfield}
+  .twk-num input::-webkit-inner-spin-button,.twk-num input::-webkit-outer-spin-button{
+    -webkit-appearance:none;margin:0}
+  .twk-num-unit{padding-right:8px;color:rgba(41,38,27,.45)}
+
+  .twk-btn{appearance:none;height:26px;padding:0 12px;border:0;border-radius:7px;
+    background:rgba(0,0,0,.78);color:#fff;font:inherit;font-weight:500;cursor:default}
+  .twk-btn:hover{background:rgba(0,0,0,.88)}
+  .twk-btn.secondary{background:rgba(0,0,0,.06);color:inherit}
+  .twk-btn.secondary:hover{background:rgba(0,0,0,.1)}
+
+  .twk-swatch{appearance:none;-webkit-appearance:none;width:56px;height:22px;
+    border:.5px solid rgba(0,0,0,.1);border-radius:6px;padding:0;cursor:default;
+    background:transparent;flex-shrink:0}
+  .twk-swatch::-webkit-color-swatch-wrapper{padding:0}
+  .twk-swatch::-webkit-color-swatch{border:0;border-radius:5.5px}
+  .twk-swatch::-moz-color-swatch{border:0;border-radius:5.5px}
+`;
+
+// ── useTweaks ───────────────────────────────────────────────────────────────
+// Single source of truth for tweak values. setTweak persists via the host
+// (__edit_mode_set_keys → host rewrites the EDITMODE block on disk).
+function useTweaks(defaults) {
+  const [values, setValues] = React.useState(defaults);
+  // Accepts either setTweak('key', value) or setTweak({ key: value, ... }) so a
+  // useState-style call doesn't write a "[object Object]" key into the persisted
+  // JSON block.
+  const setTweak = React.useCallback((keyOrEdits, val) => {
+    const edits = typeof keyOrEdits === 'object' && keyOrEdits !== null
+      ? keyOrEdits : { [keyOrEdits]: val };
+    setValues((prev) => ({ ...prev, ...edits }));
+    window.parent.postMessage({ type: '__edit_mode_set_keys', edits }, '*');
+  }, []);
+  return [values, setTweak];
+}
+
+// ── TweaksPanel ─────────────────────────────────────────────────────────────
+// Floating shell. Registers the protocol listener BEFORE announcing
+// availability — if the announce ran first, the host's activate could land
+// before our handler exists and the toolbar toggle would silently no-op.
+// The close button posts __edit_mode_dismissed so the host's toolbar toggle
+// flips off in lockstep; the host echoes __deactivate_edit_mode back which
+// is what actually hides the panel.
+function TweaksPanel({ title = 'Tweaks', children }) {
+  const [open, setOpen] = React.useState(false);
+  const dragRef = React.useRef(null);
+  const offsetRef = React.useRef({ x: 16, y: 16 });
+  const PAD = 16;
+
+  const clampToViewport = React.useCallback(() => {
+    const panel = dragRef.current;
+    if (!panel) return;
+    const w = panel.offsetWidth, h = panel.offsetHeight;
+    const maxRight = Math.max(PAD, window.innerWidth - w - PAD);
+    const maxBottom = Math.max(PAD, window.innerHeight - h - PAD);
+    offsetRef.current = {
+      x: Math.min(maxRight, Math.max(PAD, offsetRef.current.x)),
+      y: Math.min(maxBottom, Math.max(PAD, offsetRef.current.y)),
+    };
+    panel.style.right = offsetRef.current.x + 'px';
+    panel.style.bottom = offsetRef.current.y + 'px';
+  }, []);
+
+  React.useEffect(() => {
+    if (!open) return;
+    clampToViewport();
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', clampToViewport);
+      return () => window.removeEventListener('resize', clampToViewport);
+    }
+    const ro = new ResizeObserver(clampToViewport);
+    ro.observe(document.documentElement);
+    return () => ro.disconnect();
+  }, [open, clampToViewport]);
+
+  React.useEffect(() => {
+    const onMsg = (e) => {
+      const t = e?.data?.type;
+      if (t === '__activate_edit_mode') setOpen(true);
+      else if (t === '__deactivate_edit_mode') setOpen(false);
+    };
+    window.addEventListener('message', onMsg);
+    window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+    return () => window.removeEventListener('message', onMsg);
+  }, []);
+
+  const dismiss = () => {
+    setOpen(false);
+    window.parent.postMessage({ type: '__edit_mode_dismissed' }, '*');
+  };
+
+  const onDragStart = (e) => {
+    const panel = dragRef.current;
+    if (!panel) return;
+    const r = panel.getBoundingClientRect();
+    const sx = e.clientX, sy = e.clientY;
+    const startRight = window.innerWidth - r.right;
+    const startBottom = window.innerHeight - r.bottom;
+    const move = (ev) => {
+      offsetRef.current = {
+        x: startRight - (ev.clientX - sx),
+        y: startBottom - (ev.clientY - sy),
+      };
+      clampToViewport();
+    };
+    const up = () => {
+      window.removeEventListener('mousemove', move);
+      window.removeEventListener('mouseup', up);
+    };
+    window.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', up);
+  };
+
+  if (!open) return null;
+  return (
+    <>
+      <style>{__TWEAKS_STYLE}</style>
+      <div ref={dragRef} className="twk-panel" data-noncommentable=""
+           style={{ right: offsetRef.current.x, bottom: offsetRef.current.y }}>
+        <div className="twk-hd" onMouseDown={onDragStart}>
+          <b>{title}</b>
+          <button className="twk-x" aria-label="Close tweaks"
+                  onMouseDown={(e) => e.stopPropagation()}
+                  onClick={dismiss}>✕</button>
+        </div>
+        <div className="twk-body">{children}</div>
+      </div>
+    </>
+  );
+}
+
+// ── Layout helpers ──────────────────────────────────────────────────────────
+
+function TweakSection({ label, children }) {
+  return (
+    <>
+      <div className="twk-sect">{label}</div>
+      {children}
+    </>
+  );
+}
+
+function TweakRow({ label, value, children, inline = false }) {
+  return (
+    <div className={inline ? 'twk-row twk-row-h' : 'twk-row'}>
+      <div className="twk-lbl">
+        <span>{label}</span>
+        {value != null && <span className="twk-val">{value}</span>}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+// ── Controls ────────────────────────────────────────────────────────────────
+
+function TweakSlider({ label, value, min = 0, max = 100, step = 1, unit = '', onChange }) {
+  return (
+    <TweakRow label={label} value={`${value}${unit}`}>
+      <input type="range" className="twk-slider" min={min} max={max} step={step}
+             value={value} onChange={(e) => onChange(Number(e.target.value))} />
+    </TweakRow>
+  );
+}
+
+function TweakToggle({ label, value, onChange }) {
+  return (
+    <div className="twk-row twk-row-h">
+      <div className="twk-lbl"><span>{label}</span></div>
+      <button type="button" className="twk-toggle" data-on={value ? '1' : '0'}
+              role="switch" aria-checked={!!value}
+              onClick={() => onChange(!value)}><i /></button>
+    </div>
+  );
+}
+
+function TweakRadio({ label, value, options, onChange }) {
+  const trackRef = React.useRef(null);
+  const [dragging, setDragging] = React.useState(false);
+  const opts = options.map((o) => (typeof o === 'object' ? o : { value: o, label: o }));
+  const idx = Math.max(0, opts.findIndex((o) => o.value === value));
+  const n = opts.length;
+
+  // The active value is read by pointer-move handlers attached for the lifetime
+  // of a drag — ref it so a stale closure doesn't fire onChange for every move.
+  const valueRef = React.useRef(value);
+  valueRef.current = value;
+
+  const segAt = (clientX) => {
+    const r = trackRef.current.getBoundingClientRect();
+    const inner = r.width - 4;
+    const i = Math.floor(((clientX - r.left - 2) / inner) * n);
+    return opts[Math.max(0, Math.min(n - 1, i))].value;
+  };
+
+  const onPointerDown = (e) => {
+    setDragging(true);
+    const v0 = segAt(e.clientX);
+    if (v0 !== valueRef.current) onChange(v0);
+    const move = (ev) => {
+      if (!trackRef.current) return;
+      const v = segAt(ev.clientX);
+      if (v !== valueRef.current) onChange(v);
+    };
+    const up = () => {
+      setDragging(false);
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
+
+  return (
+    <TweakRow label={label}>
+      <div ref={trackRef} role="radiogroup" onPointerDown={onPointerDown}
+           className={dragging ? 'twk-seg dragging' : 'twk-seg'}>
+        <div className="twk-seg-thumb"
+             style={{ left: `calc(2px + ${idx} * (100% - 4px) / ${n})`,
+                      width: `calc((100% - 4px) / ${n})` }} />
+        {opts.map((o) => (
+          <button key={o.value} type="button" role="radio" aria-checked={o.value === value}>
+            {o.label}
+          </button>
+        ))}
+      </div>
+    </TweakRow>
+  );
+}
+
+function TweakSelect({ label, value, options, onChange }) {
+  return (
+    <TweakRow label={label}>
+      <select className="twk-field" value={value} onChange={(e) => onChange(e.target.value)}>
+        {options.map((o) => {
+          const v = typeof o === 'object' ? o.value : o;
+          const l = typeof o === 'object' ? o.label : o;
+          return <option key={v} value={v}>{l}</option>;
+        })}
+      </select>
+    </TweakRow>
+  );
+}
+
+function TweakText({ label, value, placeholder, onChange }) {
+  return (
+    <TweakRow label={label}>
+      <input className="twk-field" type="text" value={value} placeholder={placeholder}
+             onChange={(e) => onChange(e.target.value)} />
+    </TweakRow>
+  );
+}
+
+function TweakNumber({ label, value, min, max, step = 1, unit = '', onChange }) {
+  const clamp = (n) => {
+    if (min != null && n < min) return min;
+    if (max != null && n > max) return max;
+    return n;
+  };
+  const startRef = React.useRef({ x: 0, val: 0 });
+  const onScrubStart = (e) => {
+    e.preventDefault();
+    startRef.current = { x: e.clientX, val: value };
+    const decimals = (String(step).split('.')[1] || '').length;
+    const move = (ev) => {
+      const dx = ev.clientX - startRef.current.x;
+      const raw = startRef.current.val + dx * step;
+      const snapped = Math.round(raw / step) * step;
+      onChange(clamp(Number(snapped.toFixed(decimals))));
+    };
+    const up = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  };
+  return (
+    <div className="twk-num">
+      <span className="twk-num-lbl" onPointerDown={onScrubStart}>{label}</span>
+      <input type="number" value={value} min={min} max={max} step={step}
+             onChange={(e) => onChange(clamp(Number(e.target.value)))} />
+      {unit && <span className="twk-num-unit">{unit}</span>}
+    </div>
+  );
+}
+
+function TweakColor({ label, value, onChange }) {
+  return (
+    <div className="twk-row twk-row-h">
+      <div className="twk-lbl"><span>{label}</span></div>
+      <input type="color" className="twk-swatch" value={value}
+             onChange={(e) => onChange(e.target.value)} />
+    </div>
+  );
+}
+
+function TweakButton({ label, onClick, secondary = false }) {
+  return (
+    <button type="button" className={secondary ? 'twk-btn secondary' : 'twk-btn'}
+            onClick={onClick}>{label}</button>
+  );
+}
+
+Object.assign(window, {
+  useTweaks, TweaksPanel, TweakSection, TweakRow,
+  TweakSlider, TweakToggle, TweakRadio, TweakSelect,
+  TweakText, TweakNumber, TweakColor, TweakButton,
+});
+
+</script>
+
+  <script type="text/babel">
+    const THEMES = {
+      claude:  { accent: '#D9773E', name: 'Claude', glow: '#D9773E' },
+      magenta: { accent: '#E05A9C', name: 'Hầu gái đỏ tươi', glow: '#E05A9C' },
+      green:   { accent: '#4AE04A', name: 'Xanh lá terminal', glow: '#4AE04A' },
+    };
+
+    const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+      "theme": "claude",
+      "showBanner": true,
+      "showPortraits": true,
+      "fontSize": 14,
+      "maxWidth": 720
+    }/*EDITMODE-END*/;
+
+    const THEME_KEYS = Object.keys(THEMES);function ThemeSwitcher({ current, onCycle, accent }) {
+      const themeName = THEMES[current]?.name || '';
+      return React.createElement('span', {
+        role: 'button',
+        tabIndex: 0,
+        title: `Chủ đề: ${themeName} · Nhấp để chuyển đổi`,
+        onClick: (e) => { e.stopPropagation(); onCycle(); },
+        onKeyDown: (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); onCycle(); }
+        },
+        onMouseEnter: (e) => { e.currentTarget.style.transform = 'scale(1.25)'; },
+        onMouseLeave: (e) => { e.currentTarget.style.transform = 'scale(1)'; },
+        style: {
+          color: accent,
+          textShadow: `0 0 6px ${accent}66`,
+          cursor: 'pointer',
+          fontSize: '14px',
+          fontWeight: 'bold',
+          userSelect: 'none',
+          display: 'inline-block',
+          lineHeight: 1,
+          transition: 'color 0.2s, text-shadow 0.2s, transform 0.15s',
+        },
+      }, '◆');
+    }
+
+    function App() {
+      const [tweaks, setTweak] = useTweaks(TWEAK_DEFAULTS);
+      const [data, setData] = React.useState(null);
+      const theme = THEMES[tweaks.theme] || THEMES.claude;
+      const accent = theme.accent;
+
+      // Công tắc tổng Tachie đồng bộ toàn cục, cho pickPortrait đọc (tắt→toàn bộ return null, ngay cả từ chung biểu cảm cũng không lọt ảnh)
+      window.__PORTRAIT_ENABLED__ = tweaks.showPortraits !== false;
+
+      // Lần tải đầu tiên: Lấy stat_data từ MVU, thất bại dùng MOCK_DATA dự phòng
+      React.useEffect(() => {
+        let cancelled = false;
+        loadData().then(d => { if (!cancelled) setData(d); });
+        return () => { cancelled = true; };
+      }, []);
+
+      // Sự kiện cập nhật biến MVU: Tự động làm mới view (chỉ có hiệu lực trong môi trường quán rượu, xem trước cục bộ là no-op)
+      React.useEffect(() => {
+        const dispose = subscribeMvuUpdates(setData);
+        return dispose;
+      }, []);
+
+      const cycleTheme = React.useCallback(() => {
+        const idx = THEME_KEYS.indexOf(tweaks.theme);
+        const next = THEME_KEYS[(idx + 1) % THEME_KEYS.length];
+        setTweak('theme', next);
+      }, [tweaks.theme, setTweak]);
+
+      // Apply dynamic styles
+      React.useEffect(() => {
+        document.documentElement.style.setProperty('--accent', accent);
+        document.documentElement.style.setProperty('--border', accent + '44');
+        document.documentElement.style.setProperty('--accent-glow', accent + '88');
+        document.documentElement.style.setProperty('--accent-faint', accent + '22');
+        document.documentElement.style.fontSize = tweaks.fontSize + 'px';
+      }, [accent, tweaks.fontSize]);
+
+      // Trình giữ chỗ tải: Hiển thị lời nhắc kết nối thiết bị đầu cuối trước khi lấy được data
+      if (!data) {
+        return React.createElement('div', {
+          style: {
+            maxWidth: tweaks.maxWidth + 'px', margin: '0 auto',
+            padding: '40px 16px', textAlign: 'center',
+            color: accent, fontFamily: 'monospace', fontSize: '13px',
+          }
+        },
+          React.createElement('div', { className: 'glow-pulse' },
+            '>>> Đang kết nối thiết bị đầu cuối tình báo ...'),
+          React.createElement('div', {
+            style: { color: '#666', fontSize: '11px', marginTop: '8px' }
+          }, '[ MVU::stat_data handshake ]')
+        );
+      }
+
+      return React.createElement('div', {
+        style: { maxWidth: tweaks.maxWidth + 'px', margin: '0 auto' }
+      },
+        // ASCII Banner
+        tweaks.showBanner && React.createElement('div', {
+          className: 'ascii-banner glow-pulse',
+          style: { color: accent }
+        }, ASCII.banner),
+
+        // Status Bar (main collapsed entry point) — theme switcher lives in its right slot
+        React.createElement(StatusBar, {
+          data,
+          borderColor: accent,
+          rightSlot: React.createElement(ThemeSwitcher, {
+            current: tweaks.theme, onCycle: cycleTheme, accent,
+          }),
+        }),
+
+        // Footer
+        React.createElement('div', { className: 'terminal-footer' },
+          `═══ Cuộc chiến hầu gái Akihabara Thiết bị đầu cuối tình báo v2.6.4 ═══`
+        ),
+
+        // Tweaks
+        React.createElement(TweaksPanel, { title: 'Cài đặt thiết bị đầu cuối' },
+          React.createElement(TweakSection, { label: 'Ngoại hình' }),
+          React.createElement(TweakToggle, { label: 'Hiển thị biểu ngữ ASCII', value: tweaks.showBanner, onChange: v => setTweak('showBanner', v) }),
+          React.createElement(TweakToggle, { label: 'Ảnh minh họa Tachie bài viết', value: tweaks.showPortraits !== false, onChange: v => setTweak('showPortraits', v) }),
+          React.createElement(TweakSlider, { label: 'Kích thước phông chữ', value: tweaks.fontSize, onChange: v => setTweak('fontSize', v), min: 10, max: 20, step: 1 }),
+          React.createElement(TweakSlider, { label: 'Chiều rộng tối đa', value: tweaks.maxWidth, onChange: v => setTweak('maxWidth', v), min: 400, max: 1200, step: 20 }),
+        ),
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
+  </script>
+</body>
+</html>
